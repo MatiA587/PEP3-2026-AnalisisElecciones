@@ -2,41 +2,49 @@
 
 Ejecutar siempre desde la raíz del repositorio.
 
-## `auditoria_dataset.py`
+## `analisis_anomalias.py`
 
-Audita la integridad aritmética y documental de `datos/actas_eg_2019.xlsx` (hoja `Data`).
+Analiza exclusivamente las filas con País = Bolivia y Elección = Presidente y Vicepresidente del archivo oficial `datos/actas_eg_2019.xlsx`.
 
-- **Entrada:** `datos/actas_eg_2019.xlsx`. Si no existe, el script se detiene con un mensaje indicando dónde colocarlo.
-- **Salida:** 9 CSV en `resultados/auditoria/` (descritos en `resultados/README.md`).
-- **Dependencias:** `pandas` y `openpyxl` (`pip install -r requirements.txt`).
-- **Comprobaciones:**
-  1. Columnas obligatorias presentes (si falta alguna, el script se detiene y las lista).
-  2. Duplicados de la clave `País + Código Mesa + Elección` (se reportan, no se eliminan).
-  3. `Votos Válidos` frente a la suma de las 9 organizaciones.
-  4. Votos válidos + blancos + nulos frente a `Inscritos` (alerta solo si el conteo supera a los inscritos).
-  5. Valores nulos y cadenas vacías por columna.
-- **Decisiones de diseño:** `Código Mesa` se lee como texto porque es un identificador; las columnas numéricas se convierten con `errors="coerce"` (un valor no numérico pasa a nulo y queda registrado en el reporte de faltantes).
+- **Entrada:** Excel oficial, hoja `Data`.
+- **Salida:** tres CSV en `resultados/anomalias/`.
+- **Dependencias:** pandas y openpyxl.
+- **Reglas:** integridad aritmética, votos contabilizados superiores a inscritos, negativos, faltantes, claves incompletas/duplicadas, participación atípica por departamento y proporción de votos por partido atípica por municipio.
+- **Estadística:** regla IQR con mínimo de ocho observaciones por grupo.
+- **Importante:** las alertas son señales para revisión, no pruebas de fraude.
 
 ```bash
-python -m pip install -r requirements.txt
+python scripts/analisis_anomalias.py
+```
+
+Se puede indicar otra ruta con `--archivo ruta/al/archivo.xlsx`.
+
+## `dashboard.py`
+
+Panel Streamlit para visualizar indicadores, gráficos, tabla de alertas y descargar reportes. Lee por defecto el Excel en `datos/actas_eg_2019.xlsx`; también permite cargar un Excel desde la barra lateral.
+
+```bash
+streamlit run scripts/dashboard.py
+```
+
+## `auditoria_dataset.py`
+
+Auditoría descriptiva general del Excel completo. Incluye todos los países y los tres tipos de elección; sus resultados son exploratorios y no sustituyen el análisis presidencial filtrado.
+
+```bash
 python scripts/auditoria_dataset.py
 ```
 
+## Pruebas automáticas
+
+Desde la raíz del repositorio:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+Las pruebas usan un Excel sintético temporal, no modifican el archivo oficial y verifican el filtro de alcance y algunas reglas aritméticas.
+
 ## `convertir_documentos.py`
 
-Convierte los PDF y DOCX de `documentacion/originales/` a Markdown en `documentacion/texto/` (un `.md` por documento, con el mismo nombre).
-
-- **Dependencias:** `pypdf` y `python-docx`. **No están en `requirements.txt`**; instálalas aparte:
-
-  ```bash
-  python -m pip install pypdf python-docx
-  ```
-
-- Los PDF se separan por página (`## Página N`). Del DOCX se extraen párrafos y tablas.
-- Si una página no tiene texto extraíble (PDF escaneado) lo indica en el Markdown.
-- Si un documento falla, el script informa cuál y termina con error.
-- Los `.md` resultantes son extracciones automáticas: pueden perder el formato original. Consulta siempre el original.
-
-## Ejecución automática
-
-`.github/workflows/convertir-documentos.yml` ejecuta `convertir_documentos.py` en cada `push` a `main` (salvo que solo cambien archivos de `documentacion/texto/`) y guarda los `.md` actualizados con un commit del bot `github-actions`. También puede lanzarse a mano desde la pestaña *Actions* (`workflow_dispatch`). Haz `git pull` antes de trabajar para recibir esos commits.
+Convierte PDF y DOCX de `documentacion/originales/` a Markdown en `documentacion/texto/`. Requiere `pypdf` y `python-docx`, que no forman parte de las dependencias del analizador.
