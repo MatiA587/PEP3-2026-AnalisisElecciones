@@ -1,67 +1,46 @@
-# Plan de análisis de integridad y consistencia electoral — Bolivia 2019
+# Plan de análisis de integridad y anomalías — Bolivia 2019
 
-## Objetivo
+## Objetivo y alcance aprobado por el equipo
 
-Examinar de forma reproducible las consistencias aritméticas, documentales y estadísticas del dataset de actas de las elecciones generales de 2019, y contrastar los hallazgos con fuentes oficiales y análisis publicados. El análisis no presupone fraude ni ausencia de fraude.
+Desarrollar un sistema en Python que utilice exclusivamente los resultados oficiales de las Elecciones Generales de Bolivia 2019 para Presidente y Vicepresidente, limitado a registros de Bolivia. El propósito es identificar inconsistencias aritméticas, datos faltantes y patrones estadísticamente atípicos que merezcan revisión contextual.
 
-## Alcance y unidad de análisis
+**Fuera del alcance:** datos preliminares TREP, comparación TREP/cómputo, análisis de Diputados, afirmaciones de fraude, autenticación de actas o conclusiones jurídicas.
 
-- Dataset de trabajo: `datos/actas_eg_2019.xlsx`, hoja `Data`.
-- El archivo contiene 68.140 registros y 26 columnas; mezcla 34 países y tres categorías: Presidente y Vicepresidente, Diputados Uninominales y Diputados Especiales.
-- Para inferencias nacionales presidenciales, filtrar **País = Bolivia** y **Elección = Presidente y Vicepresidente** (33.048 filas/mesas en la inspección inicial). No mezclar esos registros con las elecciones legislativas ni con el voto exterior.
-- Las observaciones por mesa no son automáticamente independientes: considerar estructura geográfica y posibles agrupaciones.
+## Datos
 
-## Fases
+- Archivo: `datos/actas_eg_2019.xlsx`, hoja `Data`.
+- Filtro del programa: `País = Bolivia` y `Elección = Presidente y Vicepresidente`.
+- La inspección inicial del repositorio identificó 33.048 registros presidenciales de Bolivia. Este conteo debe reconfirmarse al ejecutar el programa con el archivo cuya huella SHA-256 está documentada en `datos/README.md`.
+- La unidad de observación es una fila/mesa electoral. Considerar agrupaciones territoriales al interpretar resultados.
 
-### 1. Validación y trazabilidad
-- Registrar nombre, tamaño, hoja, fecha de descarga y hash del archivo fuente.
-- Confirmar nombres/tipos de columnas, identificadores, unicidad de la clave `País + Código Mesa + Elección` y valores faltantes.
-- Mantener datos originales intactos; crear variables derivadas y reportes separados.
+## Pruebas implementadas
 
-### 2. Controles aritméticos descriptivos
-- Comparar suma de votos de partidos con `Votos Válidos`.
-- Comparar válidos + blancos + nulos con inscritos; distinguir abstención (total menor) de un exceso (total mayor).
-- Revisar negativos, valores imposibles, actas repetidas y diferencias por país, elección, departamento y mesa.
-- Reportar magnitud, dirección y distribución de las discrepancias. No etiquetar una diferencia como fraude sin cotejo con acta.
+1. **Integridad aritmética:** comparar Votos Válidos con la suma de las nueve organizaciones políticas.
+2. **Votos sobre inscritos:** señalar cuando válidos + blancos + nulos supera Inscritos. Un total inferior no se marca por sí solo, pues puede reflejar abstención.
+3. **Calidad:** identificar valores negativos, datos numéricos faltantes y claves incompletas.
+4. **Duplicados:** revisar la clave País + Código Mesa + Elección.
+5. **Participación atípica:** votos contabilizados / inscritos, con regla IQR por departamento.
+6. **Distribución atípica:** proporción de cada partido sobre votos válidos, con regla IQR por municipio.
 
-### 3. Contraste documental mesa a mesa
-- Obtener imágenes oficiales de actas y, donde exista, los registros publicados de TREP y cómputo.
-- Comparar transcripción de cada campo con el acta física/digital y registrar la fuente, URL, mesa, campo discrepante y evidencia.
-- Diferenciar corrección documentada, error de digitación, cambio entre sistemas y diferencia no explicada.
-- No usar listados agregados como sustituto de actas originales cuando se pretende probar un cambio de datos.
+Las pruebas estadísticas requieren grupos de al menos ocho observaciones. IQR se define como Q3 − Q1; se señala un valor fuera de Q1 − 1,5×IQR y Q3 + 1,5×IQR. Es una regla exploratoria y no un umbral de irregularidad.
 
-### 4. Comparación de sistemas y cronología
-- Contrastar TREP frente a cómputo oficial únicamente con capturas/descargas versionadas y verificables.
-- Documentar hora, porcentaje de actas procesadas, cobertura y reglas de inclusión de cada corte.
-- No comparar cortes con coberturas o composición territorial diferentes sin controlar esa diferencia.
+## Productos
 
-### 5. Estadística exploratoria
-- Describir participación, distribución de votos por partido, variación geográfica y comportamiento de mesas.
-- Analizar tendencias por secuencia de publicación solo si se recupera una secuencia auténtica y completa; el orden de carga no equivale necesariamente al orden geográfico ni a una muestra aleatoria.
-- Usar análisis de sensibilidad y comparar hipótesis alternativas; no extrapolar de forma automática el último porcentaje de actas.
-- Evitar inferir comportamiento individual desde datos agregados (falacia ecológica).
+- CSV de actas señaladas y motivos.
+- Resumen de controles y conteos.
+- Resumen por departamento.
+- Panel visual con métricas, gráficos, filtros y descarga de reportes.
+- Metodología y límites documentados en `documentacion/metodologia_anomalias.md`.
 
-### 6. Síntesis y clasificación
-Clasificar resultados en:
-1. consistente/no se detecta discrepancia en la prueba;
-2. discrepancia aritmética o de transcripción;
-3. irregularidad documental/procedimental corroborada;
-4. anomalía no explicada que requiere investigación adicional.
+## Validación pendiente
 
-Una anomalía estadística por sí sola no prueba intención, autoría ni efecto determinante sobre el resultado.
+Antes de presentar resultados finales:
+- Ejecutar el programa sobre el Excel oficial y registrar fecha, versión de Python/dependencias y SHA-256.
+- Revisar nombres exactos de columnas y casos límite.
+- Probar con datos sintéticos controlados cada regla: discrepancia aritmética, votos superiores a inscritos, faltantes, negativos, duplicados y valores IQR.
+- Comparar manualmente una muestra de resultados calculados.
+- Cotejar alertas prioritarias con imágenes oficiales de actas cuando estén disponibles.
 
-## Fuentes de contraste iniciales
+## Interpretación
 
-- OEP/TSE: fuente primaria de resultados y actas. Portal de resultados 2019: https://computo2019.oep.org.bo/simobol_2019_3_Computo/resultados.html
-- OEA, informe final y anexos: https://www.oas.org/es/sap/deco/informe-bolivia-2019/
-- CEPR, análisis de elecciones 2019: https://cepr.net/es/publications/analisis-de-las-elecciones-de-bolivia-en-2019/
-- CEPR, revisión crítica del informe OEA: https://cepr.net/es/publications/observando-a-los-observadores-la-oea-y-las-elecciones-bolivianas-de-2019/
-
-Las fuentes tienen enfoques y conclusiones divergentes. Se documentarán sus afirmaciones y métodos por separado, y se evaluará qué afirmaciones puede verificar directamente el dataset.
-
-## Entregables previstos
-
-- Reportes de calidad y consistencia por tipo de elección.
-- Tabla de discrepancias priorizadas para cotejo con actas.
-- Registro de evidencias y fuentes con trazabilidad.
-- Informe final con métodos, limitaciones, resultados replicables y conclusiones proporcionales a la evidencia.
+Una alerta es una señal para revisar, no una prueba de fraude o manipulación. "Sin alertas" solo significa que las reglas implementadas no detectaron un patrón marcado. Las diferencias deben contrastarse con el acta original y el contexto correspondiente. El sistema no calcula una probabilidad de fraude ni atribuye intención o autoría.
