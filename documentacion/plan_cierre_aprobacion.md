@@ -115,8 +115,8 @@ Fechas propuestas a partir del 22 de octubre de 2026; deben cotejarse con el pla
 | 27–30 oct. | Implementación mínima y pruebas P01–P08 según datos disponibles | Matias + Gabriel |
 | 30 oct.–2 nov. | Integración, reproducibilidad y pruebas P09–P10 | Todo el equipo |
 | 2–4 nov. | Informe, tablas/gráficos y limitaciones documentadas | Hugo + todo el equipo |
-| 5 nov. | Revisión cruzada y corrección de observaciones | Todo el equipo |
-| 6 nov. | Demostración y entrega, únicamente si coincide con la fecha oficial | Todo el equipo |
+| 3 dic. | Revisión cruzada y corrección de observaciones | Todo el equipo |
+| 10 dic. | Demostración y entrega, únicamente si coincide con la fecha oficial | Todo el equipo |
 
 ## 8. Lista de cierre para la aprobación
 
