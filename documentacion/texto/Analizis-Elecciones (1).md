@@ -126,7 +126,7 @@ Investigación y datos Oct 8–17
 Modelo y programación Oct 18–27
 Diseño de interfaz Oct 23–Nov 1
 Integración y pruebas Oct 28–Nov 6
-Informe y presentación Nov 2–6
+Informe y presentación Dic 3-10
 Resultados Esperados
 Base de datos organizada y documentada
 Cálculos estadísticos reproducibles
