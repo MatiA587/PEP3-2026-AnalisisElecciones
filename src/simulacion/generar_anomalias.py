@@ -244,3 +244,63 @@ def generar_diferencias(df, candidatas, cantidad, minimo, maximo, semilla):
         diferencias[fila] = int(signo * magnitud)
 
     return pd.Series(diferencias, dtype="int64")
+
+PARTIDOS = [
+    "CC", "FPV", "MTS", "UCS", "MAS - IPSP",
+    "21F", "PDC", "MNR", "PAN-BOL"
+]
+
+
+def inyectar_trasvases(df, trasvases):
+    """
+    Mueve votos de un partido a otro en actas concretas, sin cambiar
+    la suma de partidos ni Votos Válidos. Las reglas aritméticas no
+    lo ven; solo una comparación estadística entre mesas podría verlo.
+
+    `trasvases` es una tabla con columnas Fila, Origen, Destino, Votos.
+    Devuelve (nuevo, registro) con dos filas de registro por trasvase
+    (origen y luego destino). El original no se modifica.
+
+    Se valida todo antes de modificar. Se rechaza: votos <= 0, votos
+    mayores a los del origen, origen igual a destino, partidos
+    inexistentes y más de un trasvase en la misma acta.
+    """
+
+    if trasvases["Fila"].duplicated().any():
+        raise ValueError("No se permite más de un trasvase por acta.")
+
+    for _, t in trasvases.iterrows():
+        fila, origen, destino = t["Fila"], t["Origen"], t["Destino"]
+        votos = int(t["Votos"])
+
+        if origen not in PARTIDOS or destino not in PARTIDOS:
+            raise ValueError(f"Partido inexistente en la fila {fila}.")
+        if origen == destino:
+            raise ValueError(f"Origen y destino iguales en la fila {fila}.")
+        if votos <= 0:
+            raise ValueError(f"Los votos de la fila {fila} deben ser > 0.")
+        if votos > df.at[fila, origen]:
+            raise ValueError(
+                f"La fila {fila} no tiene {votos} votos en {origen}."
+            )
+
+    nuevo = df.copy()
+    registros = []
+
+    for _, t in trasvases.iterrows():
+        fila, origen, destino = t["Fila"], t["Origen"], t["Destino"]
+        votos = int(t["Votos"])
+
+        for columna, cambio in ((origen, -votos), (destino, votos)):
+            original = int(nuevo.at[fila, columna])
+            nuevo.at[fila, columna] = original + cambio
+            registros.append({
+                "Fila": fila,
+                "Columna": columna,
+                "Valor original": original,
+                "Valor nuevo": original + cambio,
+                "Tipo de anomalía": "Trasvase de votos",
+                "Regla esperada": "Outlier estadístico"
+            })
+
+    return nuevo, pd.DataFrame(registros, columns=COLUMNAS_REGISTRO)
