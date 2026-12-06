@@ -6,6 +6,8 @@ from src.simulacion.generar_anomalias import (
     seleccionar_actas_limpias,
     inyectar_diferencia_suma,
     filas_aptas_diferencia_suma,
+    elegir_filas_aleatorias,
+    generar_diferencias,
 )
 
 
@@ -274,6 +276,178 @@ class TestFilasAptasDiferenciaSuma(unittest.TestCase):
         alertas = generar_alertas(nuevo)
         self.assertEqual(set(alertas["Fila"]), {0, 2, 3})
         self.assertEqual(set(alertas["Regla"]), {"Diferencia de suma"})
+
+class TestElegirFilasAleatorias(unittest.TestCase):
+
+    def candidatas(self):
+        return list(range(1000, 2000))
+
+    def test_devuelve_la_cantidad_pedida(self):
+        resultado = elegir_filas_aleatorias(self.candidatas(), 10, 42)
+        self.assertEqual(len(resultado), 10)
+
+    def test_son_un_subconjunto_sin_repetidos(self):
+        candidatas = self.candidatas()
+        resultado = list(elegir_filas_aleatorias(candidatas, 50, 42))
+        self.assertEqual(len(set(resultado)), 50)
+        self.assertTrue(set(resultado).issubset(set(candidatas)))
+
+    def test_misma_semilla_da_el_mismo_resultado(self):
+        primero = list(elegir_filas_aleatorias(self.candidatas(), 10, 42))
+        segundo = list(elegir_filas_aleatorias(self.candidatas(), 10, 42))
+        self.assertEqual(primero, segundo)
+
+    def test_semillas_distintas_dan_resultados_distintos(self):
+        con_42 = list(elegir_filas_aleatorias(self.candidatas(), 10, 42))
+        con_7 = list(elegir_filas_aleatorias(self.candidatas(), 10, 7))
+        self.assertNotEqual(con_42, con_7)
+
+    def test_resultado_ordenado_de_menor_a_mayor(self):
+        resultado = list(elegir_filas_aleatorias(self.candidatas(), 20, 42))
+        self.assertEqual(resultado, sorted(resultado))
+
+    def test_no_depende_del_orden_de_entrada(self):
+        candidatas = self.candidatas()
+        al_derecho = list(elegir_filas_aleatorias(candidatas, 10, 42))
+        al_reves = list(
+            elegir_filas_aleatorias(list(reversed(candidatas)), 10, 42)
+        )
+        self.assertEqual(al_derecho, al_reves)
+
+    def test_acepta_un_index_de_pandas(self):
+        candidatas = pd.Index([5, 10, 15, 20])
+        resultado = list(elegir_filas_aleatorias(candidatas, 2, 42))
+        self.assertEqual(len(resultado), 2)
+        self.assertTrue(set(resultado).issubset({5, 10, 15, 20}))
+
+    def test_cantidad_cero_devuelve_vacio(self):
+        resultado = elegir_filas_aleatorias(self.candidatas(), 0, 42)
+        self.assertEqual(len(resultado), 0)
+
+    def test_rechaza_pedir_mas_de_las_disponibles(self):
+        with self.assertRaises(ValueError):
+            elegir_filas_aleatorias([1, 2, 3], 4, 42)
+
+    def test_no_modifica_la_lista_recibida(self):
+        candidatas = list(reversed(self.candidatas()))
+        copia = list(candidatas)
+        elegir_filas_aleatorias(candidatas, 10, 42)
+        self.assertEqual(candidatas, copia)
+
+class TestGenerarDiferencias(unittest.TestCase):
+
+    def crear_df(self, inscritos, validos):
+        """
+        Una acta por cada par (inscritos, validos), con blancos 5
+        y nulos 5: el total de votos es validos + 10.
+        """
+        filas = []
+        for ins, val in zip(inscritos, validos):
+            filas.append({
+                "Inscritos": ins,
+                "Votos Válidos": val,
+                "Blancos": 5,
+                "Nulos": 5,
+            })
+        return pd.DataFrame(filas)
+
+    def test_excluye_filas_donde_no_cabe_ninguna_diferencia(self):
+        # 0: cabe en ambos sentidos; 1: sin margen; 2: un solo voto
+        # válido; 3: ni margen ni votos que restar
+        df = self.crear_df([1000, 110, 1000, 11], [100, 100, 1, 1])
+        resultado = generar_diferencias(df, [0, 1, 2, 3], 3, 1, 5, 42)
+        self.assertEqual(list(resultado.index), [0, 1, 2])
+
+    def test_rechaza_pedir_mas_filas_de_las_elegibles(self):
+        df = self.crear_df([1000, 110, 1000, 11], [100, 100, 1, 1])
+        with self.assertRaises(ValueError):
+            generar_diferencias(df, [0, 1, 2, 3], 4, 1, 5, 42)
+
+    def test_fila_sin_margen_solo_recibe_diferencias_negativas(self):
+        df = self.crear_df([110] * 50, [100] * 50)
+        resultado = generar_diferencias(df, list(range(50)), 50, 1, 5, 42)
+        self.assertTrue((resultado < 0).all())
+
+    def test_fila_con_un_voto_valido_solo_recibe_positivas(self):
+        df = self.crear_df([1000] * 50, [1] * 50)
+        resultado = generar_diferencias(df, list(range(50)), 50, 1, 5, 42)
+        self.assertTrue((resultado > 0).all())
+
+    def test_respeta_el_rango_de_magnitud_y_usa_ambos_signos(self):
+        df = self.crear_df([1000] * 200, [100] * 200)
+        resultado = generar_diferencias(df, list(range(200)), 100, 3, 20, 42)
+        self.assertEqual(len(resultado), 100)
+        self.assertTrue((resultado.abs() >= 3).all())
+        self.assertTrue((resultado.abs() <= 20).all())
+        self.assertTrue((resultado > 0).any())
+        self.assertTrue((resultado < 0).any())
+
+    def test_las_positivas_no_superan_el_margen(self):
+        # total 110 e inscritos 118: margen de 8
+        df = self.crear_df([118] * 200, [100] * 200)
+        resultado = generar_diferencias(df, list(range(200)), 100, 3, 20, 42)
+        self.assertTrue((resultado <= 8).all())
+
+    def test_no_activa_otras_reglas(self):
+        validos = [1 + (i * 7) % 150 for i in range(300)]
+        inscritos = [v + 10 + (i % 40) for i, v in enumerate(validos)]
+        df = self.crear_df(inscritos, validos)
+        resultado = generar_diferencias(df, list(range(300)), 100, 1, 20, 42)
+        self.assertEqual(len(resultado), 100)
+        for fila, diferencia in resultado.items():
+            nuevos_validos = df.at[fila, "Votos Válidos"] + diferencia
+            self.assertGreater(nuevos_validos, 0)
+            self.assertLessEqual(
+                nuevos_validos + 10, df.at[fila, "Inscritos"]
+            )
+
+    def test_misma_semilla_da_el_mismo_resultado(self):
+        df = self.crear_df([1000] * 300, [100] * 300)
+        filas = list(range(300))
+        primero = generar_diferencias(df, filas, 20, 1, 50, 42)
+        segundo = generar_diferencias(df, filas, 20, 1, 50, 42)
+        pd.testing.assert_series_equal(primero, segundo)
+
+    def test_semillas_distintas_dan_resultados_distintos(self):
+        df = self.crear_df([1000] * 300, [100] * 300)
+        filas = list(range(300))
+        con_42 = generar_diferencias(df, filas, 20, 1, 50, 42)
+        con_7 = generar_diferencias(df, filas, 20, 1, 50, 7)
+        self.assertFalse(con_42.equals(con_7))
+
+    def test_no_depende_del_orden_de_las_candidatas(self):
+        df = self.crear_df([1000] * 300, [100] * 300)
+        filas = list(range(300))
+        al_derecho = generar_diferencias(df, filas, 20, 1, 50, 42)
+        al_reves = generar_diferencias(
+            df, list(reversed(filas)), 20, 1, 50, 42
+        )
+        pd.testing.assert_series_equal(al_derecho, al_reves)
+
+    def test_resultado_ordenado_por_fila(self):
+        df = self.crear_df([1000] * 100, [100] * 100)
+        resultado = generar_diferencias(df, list(range(100)), 30, 1, 5, 42)
+        self.assertEqual(list(resultado.index), sorted(resultado.index))
+
+    def test_rechaza_rangos_invalidos(self):
+        df = self.crear_df([1000] * 10, [100] * 10)
+        for minimo, maximo in [(0, 5), (-1, 5), (5, 3)]:
+            with self.subTest(minimo=minimo, maximo=maximo):
+                with self.assertRaises(ValueError):
+                    generar_diferencias(
+                        df, list(range(10)), 5, minimo, maximo, 42
+                    )
+
+    def test_cantidad_cero_devuelve_serie_vacia(self):
+        df = self.crear_df([1000] * 10, [100] * 10)
+        resultado = generar_diferencias(df, list(range(10)), 0, 1, 5, 42)
+        self.assertEqual(len(resultado), 0)
+
+    def test_no_modifica_el_dataframe_original(self):
+        df = self.crear_df([1000] * 20, [100] * 20)
+        copia = df.copy()
+        generar_diferencias(df, list(range(20)), 5, 1, 5, 42)
+        pd.testing.assert_frame_equal(df, copia)
 
 if __name__ == "__main__":
     unittest.main()
