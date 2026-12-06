@@ -5,11 +5,11 @@ from src.auditoria.alertas import generar_alertas
 from src.simulacion.generar_anomalias import (
     seleccionar_actas_limpias,
     inyectar_diferencia_suma,
+    inyectar_diferencias,
     filas_aptas_diferencia_suma,
     elegir_filas_aleatorias,
     generar_diferencias,
 )
-
 
 class TestSeleccionarActasLimpias(unittest.TestCase):
 
@@ -448,6 +448,111 @@ class TestGenerarDiferencias(unittest.TestCase):
         copia = df.copy()
         generar_diferencias(df, list(range(20)), 5, 1, 5, 42)
         pd.testing.assert_frame_equal(df, copia)
+
+class TestInyectarDiferencias(unittest.TestCase):
+
+    COLUMNAS_REGISTRO = [
+        "Fila", "Columna", "Valor original", "Valor nuevo",
+        "Tipo de anomalía", "Regla esperada"
+    ]
+
+    def crear_fila(self):
+        """
+        Acta normal: no genera ninguna alerta.
+        """
+        return {
+            "Código Mesa": 9000,
+            "Elección": "Presidente y Vicepresidente",
+            "Inscritos": 1000,
+            "CC": 0,
+            "FPV": 0,
+            "MTS": 0,
+            "UCS": 0,
+            "MAS - IPSP": 100,
+            "21F": 0,
+            "PDC": 0,
+            "MNR": 0,
+            "PAN-BOL": 0,
+            "Votos Válidos": 100,
+            "Blancos": 5,
+            "Nulos": 5,
+        }
+
+    def crear_df(self, cantidad=5):
+        return pd.DataFrame([self.crear_fila() for _ in range(cantidad)])
+
+    def test_cada_fila_recibe_su_propia_diferencia(self):
+        df = self.crear_df(5)
+        diferencias = pd.Series({1: 7, 3: -30})
+        nuevo, _ = inyectar_diferencias(df, diferencias)
+        self.assertEqual(
+            list(nuevo["Votos Válidos"]), [100, 107, 100, 70, 100]
+        )
+        pd.testing.assert_frame_equal(
+            nuevo.drop(columns="Votos Válidos"),
+            df.drop(columns="Votos Válidos")
+        )
+
+    def test_registro_una_fila_por_acta_en_el_orden_de_la_serie(self):
+        df = self.crear_df(5)
+        diferencias = pd.Series({3: -30, 1: 7})
+        _, registro = inyectar_diferencias(df, diferencias)
+        self.assertEqual(list(registro.columns), self.COLUMNAS_REGISTRO)
+        self.assertEqual(list(registro["Fila"]), [3, 1])
+        primera = registro.iloc[0]
+        self.assertEqual(primera["Columna"], "Votos Válidos")
+        self.assertEqual(primera["Valor original"], 100)
+        self.assertEqual(primera["Valor nuevo"], 70)
+        self.assertEqual(primera["Tipo de anomalía"], "Diferencia de suma")
+        self.assertEqual(primera["Regla esperada"], "Diferencia de suma")
+        segunda = registro.iloc[1]
+        self.assertEqual(segunda["Valor original"], 100)
+        self.assertEqual(segunda["Valor nuevo"], 107)
+
+    def test_serie_vacia_devuelve_copia_y_registro_vacio(self):
+        df = self.crear_df(3)
+        nuevo, registro = inyectar_diferencias(
+            df, pd.Series(dtype="int64")
+        )
+        pd.testing.assert_frame_equal(nuevo, df)
+        self.assertTrue(registro.empty)
+        self.assertEqual(list(registro.columns), self.COLUMNAS_REGISTRO)
+
+    def test_no_modifica_el_dataframe_original(self):
+        df = self.crear_df(3)
+        copia = df.copy()
+        inyectar_diferencias(df, pd.Series({0: 5, 2: -5}))
+        pd.testing.assert_frame_equal(df, copia)
+
+    def test_rechaza_cualquier_diferencia_cero(self):
+        df = self.crear_df(3)
+        for diferencias in (pd.Series({0: 0}), pd.Series({0: 5, 1: 0})):
+            with self.subTest(diferencias=dict(diferencias)):
+                with self.assertRaises(ValueError):
+                    inyectar_diferencias(df, diferencias)
+
+    def test_rechaza_dejar_votos_validos_en_cero_o_negativos(self):
+        df = self.crear_df(3)
+        for diferencias in (
+            pd.Series({0: -100}),
+            pd.Series({0: -101}),
+            pd.Series({0: 5, 1: -100}),
+        ):
+            with self.subTest(diferencias=dict(diferencias)):
+                with self.assertRaises(ValueError):
+                    inyectar_diferencias(df, diferencias)
+
+    def test_ciclo_completo_las_alertas_marcan_las_filas_inyectadas(self):
+        df = self.crear_df(50)
+        diferencias = generar_diferencias(
+            df, list(range(50)), 10, 1, 20, 42
+        )
+        nuevo, _ = inyectar_diferencias(df, diferencias)
+        alertas = generar_alertas(nuevo)
+        self.assertEqual(len(diferencias), 10)
+        self.assertEqual(set(alertas["Fila"]), set(diferencias.index))
+        self.assertEqual(len(alertas), 10)
+        self.assertEqual(set(alertas["Regla"]), {"Diferencia de suma"})
 
 if __name__ == "__main__":
     unittest.main()

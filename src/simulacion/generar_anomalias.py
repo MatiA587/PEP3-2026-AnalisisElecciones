@@ -30,15 +30,15 @@ def seleccionar_actas_limpias(df):
 
 def inyectar_diferencia_suma(df, filas, diferencia):
     """
-    Introduce una diferencia de suma en las actas indicadas, sumando
-    `diferencia` (positiva o negativa) a la columna Votos Válidos.
+    Introduce la misma diferencia de suma en todas las actas indicadas,
+    sumando `diferencia` (positiva o negativa) a Votos Válidos.
 
-    Devuelve una copia modificada del conjunto de datos y un registro
-    con cada cambio realizado. El conjunto original no se modifica.
+    Es un envoltorio de `inyectar_diferencias`: construye una serie con
+    el mismo valor para cada fila y delega en ella, de modo que las
+    validaciones y el registro sean idénticos.
 
-    Se rechaza una diferencia de 0 (no sería una anomalía) y cualquier
-    cambio que deje Votos Válidos en 0 o negativo, porque eso activaría
-    otras reglas y confundiría la evaluación.
+    Se rechaza una diferencia de 0 aunque no se indique ninguna fila,
+    para conservar el comportamiento original.
     """
 
     if diferencia == 0:
@@ -46,18 +46,53 @@ def inyectar_diferencia_suma(df, filas, diferencia):
             "La diferencia no puede ser 0: no sería una anomalía."
         )
 
-    nuevo = df.copy()
-    registros = []
+    diferencias = pd.Series(
+        [diferencia] * len(filas),
+        index=list(filas),
+        dtype="int64"
+    )
 
-    for fila in filas:
-        original = nuevo.at[fila, "Votos Válidos"]
-        valor_nuevo = original + diferencia
+    return inyectar_diferencias(df, diferencias)
+
+def inyectar_diferencias(df, diferencias):
+    """
+    Introduce una diferencia de suma distinta en cada acta indicada,
+    sumando a Votos Válidos el valor que trae la serie `diferencias`
+    (índice = fila, valor = diferencia, positiva o negativa).
+
+    Devuelve una copia modificada del conjunto de datos y un registro
+    con una fila por acta, en el mismo orden de la serie. El conjunto
+    original no se modifica.
+
+    Primero se valida todo y solo después se modifica, de modo que si
+    algo falla no queda ningún cambio a medias. Se rechaza una
+    diferencia de 0 (no sería una anomalía) y cualquier cambio que
+    deje Votos Válidos en 0 o negativo, porque activaría otras reglas.
+    """
+
+    # 1. Validar todo antes de tocar nada
+    for fila, diferencia in diferencias.items():
+        if diferencia == 0:
+            raise ValueError(
+                f"La diferencia de la fila {fila} no puede ser 0: "
+                f"no sería una anomalía."
+            )
+
+        valor_nuevo = df.at[fila, "Votos Válidos"] + diferencia
 
         if valor_nuevo <= 0:
             raise ValueError(
                 f"La fila {fila} quedaría con {valor_nuevo} votos "
                 f"válidos; debe quedar mayor que 0."
             )
+
+    # 2. Aplicar los cambios sobre una copia y anotar el registro
+    nuevo = df.copy()
+    registros = []
+
+    for fila, diferencia in diferencias.items():
+        original = nuevo.at[fila, "Votos Válidos"]
+        valor_nuevo = original + diferencia
 
         nuevo.at[fila, "Votos Válidos"] = valor_nuevo
 
