@@ -5,6 +5,7 @@ from src.auditoria.alertas import (
     alertas_diferencias_suma,
     alertas_cero_votos_validos,
     alertas_votos_superiores_inscritos,
+    generar_alertas,
 )
 
 
@@ -273,6 +274,115 @@ class TestAlertasVotosSuperioresInscritos(unittest.TestCase):
         df = pd.DataFrame([self.crear_fila(100, 80, 15, 10)])
         copia = df.copy()
         alertas_votos_superiores_inscritos(df)
+        pd.testing.assert_frame_equal(df, copia)
+
+class TestGenerarAlertas(unittest.TestCase):
+
+    COLUMNAS_ALERTA = [
+        "Fila", "Código Mesa", "Elección", "Regla", "Nivel", "Detalle"
+    ]
+
+    def crear_fila(self, **cambios):
+        """
+        Acta normal por defecto: no debe generar ninguna alerta.
+        """
+        fila = {
+            "Código Mesa": 9000,
+            "Elección": "Presidente y Vicepresidente",
+            "Inscritos": 200,
+            "CC": 0,
+            "FPV": 0,
+            "MTS": 0,
+            "UCS": 0,
+            "MAS - IPSP": 100,
+            "21F": 0,
+            "PDC": 0,
+            "MNR": 0,
+            "PAN-BOL": 0,
+            "Votos Válidos": 100,
+            "Blancos": 5,
+            "Nulos": 5,
+        }
+        fila.update(cambios)
+        return fila
+
+    def test_datos_sin_problemas_devuelve_tabla_vacia(self):
+        df = pd.DataFrame([self.crear_fila(), self.crear_fila()])
+        resultado = generar_alertas(df)
+        self.assertTrue(resultado.empty)
+        self.assertEqual(list(resultado.columns), self.COLUMNAS_ALERTA)
+
+    def test_reune_alertas_de_las_tres_reglas(self):
+        df = pd.DataFrame([
+            self.crear_fila(**{"Votos Válidos": 103}),
+            self.crear_fila(**{"MAS - IPSP": 0, "Votos Válidos": 0,
+                               "Blancos": 0, "Nulos": 0}),
+            self.crear_fila(**{"Inscritos": 100, "MAS - IPSP": 90,
+                               "Votos Válidos": 90, "Blancos": 20,
+                               "Nulos": 10}),
+        ])
+        resultado = generar_alertas(df)
+        self.assertEqual(len(resultado), 3)
+        self.assertEqual(
+            set(resultado["Regla"]),
+            {
+                "Diferencia de suma",
+                "Cero votos válidos",
+                "Votos superiores a inscritos",
+            }
+        )
+
+    def test_ordena_de_mas_grave_a_menos_grave(self):
+        df = pd.DataFrame([
+            self.crear_fila(**{"Votos Válidos": 101}),   # diferencia 1
+            self.crear_fila(**{"Votos Válidos": 150}),   # diferencia 50
+            self.crear_fila(**{"Votos Válidos": 105}),   # diferencia 5
+        ])
+        resultado = generar_alertas(df)
+        self.assertEqual(
+            list(resultado["Nivel"]),
+            ["Alto", "Moderado", "Informativo"]
+        )
+        self.assertEqual(list(resultado["Fila"]), [1, 2, 0])
+
+    def test_dentro_de_un_nivel_ordena_por_fila(self):
+        df = pd.DataFrame([
+            self.crear_fila(**{"Votos Válidos": 130}),
+            self.crear_fila(**{"Votos Válidos": 140}),
+            self.crear_fila(**{"Votos Válidos": 125}),
+        ])
+        resultado = generar_alertas(df)
+        self.assertEqual(list(resultado["Nivel"]), ["Alto", "Alto", "Alto"])
+        self.assertEqual(list(resultado["Fila"]), [0, 1, 2])
+
+    def test_reinicia_el_indice(self):
+        df = pd.DataFrame([
+            self.crear_fila(),
+            self.crear_fila(**{"Votos Válidos": 150}),
+            self.crear_fila(**{"Votos Válidos": 105}),
+        ])
+        resultado = generar_alertas(df)
+        self.assertEqual(list(resultado.index), [0, 1])
+
+    def test_una_acta_puede_generar_varias_alertas(self):
+        df = pd.DataFrame([
+            self.crear_fila(**{"MAS - IPSP": 113, "Votos Válidos": 0})
+        ])
+        resultado = generar_alertas(df)
+        self.assertEqual(len(resultado), 2)
+        self.assertEqual(set(resultado["Fila"]), {0})
+        self.assertEqual(
+            set(resultado["Regla"]),
+            {"Diferencia de suma", "Cero votos válidos"}
+        )
+
+    def test_no_modifica_el_dataframe_original(self):
+        df = pd.DataFrame([
+            self.crear_fila(**{"Votos Válidos": 150}),
+            self.crear_fila(),
+        ])
+        copia = df.copy()
+        generar_alertas(df)
         pd.testing.assert_frame_equal(df, copia)
 
 if __name__ == "__main__":
