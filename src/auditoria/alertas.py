@@ -19,6 +19,12 @@ COLUMNAS_ALERTA = [
 LIMITE_INFORMATIVO = 2
 LIMITE_MODERADO = 20
 
+# Orden de gravedad: menor número = más grave
+ORDEN_NIVELES = {
+    "Alto": 0,
+    "Moderado": 1,
+    "Informativo": 2
+}
 
 def nivel_por_diferencia(diferencia_absoluta):
     """
@@ -184,3 +190,39 @@ def alertas_votos_superiores_inscritos(df):
         })
 
     return pd.DataFrame(alertas, columns=COLUMNAS_ALERTA)
+
+def generar_alertas(df):
+    """
+    Ejecuta todas las reglas de alertas y devuelve una sola tabla,
+    ordenada de más grave a menos grave y, dentro de cada nivel,
+    por número de fila.
+
+    Una misma acta puede aparecer varias veces si incumple varias
+    reglas. Las alertas señalan algo que debe revisarse; no
+    demuestran irregularidades por sí solas.
+    """
+
+    partes = [
+        alertas_diferencias_suma(df),
+        alertas_cero_votos_validos(df),
+        alertas_votos_superiores_inscritos(df),
+    ]
+
+    # Descartar las reglas que no generaron ninguna alerta
+    partes = [parte for parte in partes if not parte.empty]
+
+    if not partes:
+        return pd.DataFrame(columns=COLUMNAS_ALERTA)
+
+    alertas = pd.concat(partes, ignore_index=True)
+
+    alertas["Orden"] = alertas["Nivel"].map(ORDEN_NIVELES)
+
+    alertas = (
+        alertas
+        .sort_values(["Orden", "Fila"], kind="stable")
+        .drop(columns="Orden")
+        .reset_index(drop=True)
+    )
+
+    return alertas
