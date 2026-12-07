@@ -6,7 +6,8 @@ import streamlit as st
 
 from src.auditoria.alertas import generar_alertas
 from src.auditoria.outliers import alertas_outliers_partido, UMBRAL_Z
-from src.datos.cargar import COLUMNAS_REQUERIDAS, HOJA_EXCEL
+from src.auditoria.validaciones import detectar_valores_no_numericos
+from src.datos.cargar import leer_actas
 from src.datos.limpiar import limpiar_actas
 from src.interfaz.tabla import unir_alertas
 
@@ -20,29 +21,16 @@ st.warning(
 )
 
 
-def leer_archivo(archivo):
-    nombre = archivo.name.lower()
-    if nombre.endswith(".csv"):
-        df = pd.read_csv(archivo, encoding="utf-8-sig")
-    elif nombre.endswith(".xlsx"):
-        df = pd.read_excel(archivo, sheet_name=HOJA_EXCEL)
-    else:
-        raise ValueError("Use un archivo .csv o .xlsx.")
-    faltantes = [c for c in COLUMNAS_REQUERIDAS if c not in df.columns]
-    if faltantes:
-        raise ValueError("Faltan columnas: " + ", ".join(faltantes))
-    return df
 
 
 @st.cache_data(show_spinner="Analizando actas...")
 def analizar(contenido, nombre, umbral):
-    archivo = io.BytesIO(contenido)
-    archivo.name = nombre
-    df = limpiar_actas(leer_archivo(archivo))
+    crudo = leer_actas(io.BytesIO(contenido), nombre)
+    no_numericos = detectar_valores_no_numericos(crudo)
+    df = limpiar_actas(crudo)
     arit = generar_alertas(df)
     out = alertas_outliers_partido(df, umbral=umbral)
-    return len(df), arit, out
-
+    return len(df), arit, out, no_numericos
 
 with st.sidebar:
     archivo = st.file_uploader("Archivo de actas", type=["xlsx", "csv"])
@@ -54,10 +42,20 @@ if archivo is None:
     st.stop()
 
 try:
-    total, arit, out = analizar(archivo.getvalue(), archivo.name, umbral)
+        total, arit, out, no_numericos = analizar(
+        archivo.getvalue(), archivo.name, umbral
+    )
 except ValueError as error:
     st.error(str(error))
     st.stop()
+
+if not no_numericos.empty:
+    st.warning(
+        f"Se encontraron {len(no_numericos):,} celdas no numéricas en "
+        "columnas de cantidades. Se trataron como vacías y NO se "
+        "evaluaron en las reglas. Revíselas en el archivo original."
+    )
+    st.dataframe(no_numericos, use_container_width=True, hide_index=True)
 
 alertas = unir_alertas(arit, out)
 con_alerta = alertas["Fila"].nunique()
