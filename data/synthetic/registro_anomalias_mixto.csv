@@ -1,0 +1,601 @@
+﻿Fila,Columna,Valor original,Valor nuevo,Tipo de anomalía,Regla esperada
+3050,MAS - IPSP,122,68,Trasvase de votos,Outlier estadístico
+3050,PDC,0,54,Trasvase de votos,Outlier estadístico
+4420,MAS - IPSP,68,49,Trasvase de votos,Outlier estadístico
+4420,UCS,3,22,Trasvase de votos,Outlier estadístico
+4722,CC,94,64,Trasvase de votos,Outlier estadístico
+4722,PAN-BOL,0,30,Trasvase de votos,Outlier estadístico
+5254,CC,132,80,Trasvase de votos,Outlier estadístico
+5254,MNR,2,54,Trasvase de votos,Outlier estadístico
+5853,MAS - IPSP,160,89,Trasvase de votos,Outlier estadístico
+5853,PAN-BOL,0,71,Trasvase de votos,Outlier estadístico
+6071,CC,134,84,Trasvase de votos,Outlier estadístico
+6071,PAN-BOL,1,51,Trasvase de votos,Outlier estadístico
+6255,CC,99,56,Trasvase de votos,Outlier estadístico
+6255,MAS - IPSP,58,101,Trasvase de votos,Outlier estadístico
+6389,CC,140,77,Trasvase de votos,Outlier estadístico
+6389,UCS,0,63,Trasvase de votos,Outlier estadístico
+6588,CC,78,52,Trasvase de votos,Outlier estadístico
+6588,PAN-BOL,10,36,Trasvase de votos,Outlier estadístico
+8527,MAS - IPSP,131,75,Trasvase de votos,Outlier estadístico
+8527,CC,51,107,Trasvase de votos,Outlier estadístico
+8698,MAS - IPSP,73,54,Trasvase de votos,Outlier estadístico
+8698,CC,5,24,Trasvase de votos,Outlier estadístico
+9577,CC,136,88,Trasvase de votos,Outlier estadístico
+9577,FPV,0,48,Trasvase de votos,Outlier estadístico
+10496,MAS - IPSP,35,19,Trasvase de votos,Outlier estadístico
+10496,PDC,0,16,Trasvase de votos,Outlier estadístico
+10903,MAS - IPSP,125,89,Trasvase de votos,Outlier estadístico
+10903,FPV,0,36,Trasvase de votos,Outlier estadístico
+11178,MAS - IPSP,103,68,Trasvase de votos,Outlier estadístico
+11178,CC,37,72,Trasvase de votos,Outlier estadístico
+12455,MAS - IPSP,137,95,Trasvase de votos,Outlier estadístico
+12455,FPV,1,43,Trasvase de votos,Outlier estadístico
+12902,MAS - IPSP,97,52,Trasvase de votos,Outlier estadístico
+12902,CC,29,74,Trasvase de votos,Outlier estadístico
+13234,MAS - IPSP,95,75,Trasvase de votos,Outlier estadístico
+13234,MNR,2,22,Trasvase de votos,Outlier estadístico
+13667,CC,132,82,Trasvase de votos,Outlier estadístico
+13667,MTS,0,50,Trasvase de votos,Outlier estadístico
+15523,MAS - IPSP,124,68,Trasvase de votos,Outlier estadístico
+15523,MTS,6,62,Trasvase de votos,Outlier estadístico
+15532,MAS - IPSP,90,55,Trasvase de votos,Outlier estadístico
+15532,MTS,9,44,Trasvase de votos,Outlier estadístico
+16372,MAS - IPSP,42,27,Trasvase de votos,Outlier estadístico
+16372,PAN-BOL,7,22,Trasvase de votos,Outlier estadístico
+18783,MAS - IPSP,130,88,Trasvase de votos,Outlier estadístico
+18783,CC,25,67,Trasvase de votos,Outlier estadístico
+19706,MAS - IPSP,167,110,Trasvase de votos,Outlier estadístico
+19706,PAN-BOL,1,58,Trasvase de votos,Outlier estadístico
+21350,MAS - IPSP,167,103,Trasvase de votos,Outlier estadístico
+21350,CC,8,72,Trasvase de votos,Outlier estadístico
+22674,CC,87,55,Trasvase de votos,Outlier estadístico
+22674,21F,3,35,Trasvase de votos,Outlier estadístico
+23044,CC,125,91,Trasvase de votos,Outlier estadístico
+23044,PDC,7,41,Trasvase de votos,Outlier estadístico
+24700,CC,100,79,Trasvase de votos,Outlier estadístico
+24700,PDC,8,29,Trasvase de votos,Outlier estadístico
+25441,MAS - IPSP,85,49,Trasvase de votos,Outlier estadístico
+25441,MNR,0,36,Trasvase de votos,Outlier estadístico
+25615,CC,90,45,Trasvase de votos,Outlier estadístico
+25615,MNR,0,45,Trasvase de votos,Outlier estadístico
+25926,MAS - IPSP,84,46,Trasvase de votos,Outlier estadístico
+25926,CC,77,115,Trasvase de votos,Outlier estadístico
+25929,CC,77,50,Trasvase de votos,Outlier estadístico
+25929,PAN-BOL,2,29,Trasvase de votos,Outlier estadístico
+27079,MAS - IPSP,81,59,Trasvase de votos,Outlier estadístico
+27079,MTS,7,29,Trasvase de votos,Outlier estadístico
+28075,CC,97,52,Trasvase de votos,Outlier estadístico
+28075,UCS,1,46,Trasvase de votos,Outlier estadístico
+28629,MAS - IPSP,87,45,Trasvase de votos,Outlier estadístico
+28629,21F,11,53,Trasvase de votos,Outlier estadístico
+30102,MAS - IPSP,142,103,Trasvase de votos,Outlier estadístico
+30102,FPV,0,39,Trasvase de votos,Outlier estadístico
+30285,CC,100,67,Trasvase de votos,Outlier estadístico
+30285,MTS,7,40,Trasvase de votos,Outlier estadístico
+30399,CC,76,40,Trasvase de votos,Outlier estadístico
+30399,UCS,0,36,Trasvase de votos,Outlier estadístico
+30470,CC,119,83,Trasvase de votos,Outlier estadístico
+30470,MNR,2,38,Trasvase de votos,Outlier estadístico
+30766,MAS - IPSP,127,85,Trasvase de votos,Outlier estadístico
+30766,PDC,22,64,Trasvase de votos,Outlier estadístico
+30914,MAS - IPSP,137,87,Trasvase de votos,Outlier estadístico
+30914,MNR,2,52,Trasvase de votos,Outlier estadístico
+31195,MAS - IPSP,108,83,Trasvase de votos,Outlier estadístico
+31195,FPV,0,25,Trasvase de votos,Outlier estadístico
+31204,MAS - IPSP,44,33,Trasvase de votos,Outlier estadístico
+31204,CC,12,23,Trasvase de votos,Outlier estadístico
+32147,MAS - IPSP,148,106,Trasvase de votos,Outlier estadístico
+32147,PAN-BOL,0,42,Trasvase de votos,Outlier estadístico
+32374,MAS - IPSP,124,87,Trasvase de votos,Outlier estadístico
+32374,CC,57,94,Trasvase de votos,Outlier estadístico
+32572,MAS - IPSP,95,70,Trasvase de votos,Outlier estadístico
+32572,UCS,2,27,Trasvase de votos,Outlier estadístico
+32959,MAS - IPSP,98,77,Trasvase de votos,Outlier estadístico
+32959,FPV,0,21,Trasvase de votos,Outlier estadístico
+34316,CC,95,69,Trasvase de votos,Outlier estadístico
+34316,FPV,2,28,Trasvase de votos,Outlier estadístico
+34458,CC,133,84,Trasvase de votos,Outlier estadístico
+34458,PDC,12,61,Trasvase de votos,Outlier estadístico
+35317,CC,106,65,Trasvase de votos,Outlier estadístico
+35317,MAS - IPSP,51,92,Trasvase de votos,Outlier estadístico
+36156,MAS - IPSP,123,76,Trasvase de votos,Outlier estadístico
+36156,MTS,0,47,Trasvase de votos,Outlier estadístico
+37409,CC,38,28,Trasvase de votos,Outlier estadístico
+37409,MAS - IPSP,15,25,Trasvase de votos,Outlier estadístico
+37492,CC,145,83,Trasvase de votos,Outlier estadístico
+37492,PAN-BOL,4,66,Trasvase de votos,Outlier estadístico
+37990,CC,159,91,Trasvase de votos,Outlier estadístico
+37990,MTS,0,68,Trasvase de votos,Outlier estadístico
+38738,MAS - IPSP,203,121,Trasvase de votos,Outlier estadístico
+38738,FPV,0,82,Trasvase de votos,Outlier estadístico
+43165,CC,71,56,Trasvase de votos,Outlier estadístico
+43165,21F,10,25,Trasvase de votos,Outlier estadístico
+43250,MAS - IPSP,95,50,Trasvase de votos,Outlier estadístico
+43250,MNR,2,47,Trasvase de votos,Outlier estadístico
+43643,MAS - IPSP,26,20,Trasvase de votos,Outlier estadístico
+43643,UCS,0,6,Trasvase de votos,Outlier estadístico
+44087,MAS - IPSP,57,39,Trasvase de votos,Outlier estadístico
+44087,PAN-BOL,0,18,Trasvase de votos,Outlier estadístico
+44869,MAS - IPSP,67,37,Trasvase de votos,Outlier estadístico
+44869,UCS,0,30,Trasvase de votos,Outlier estadístico
+45872,MAS - IPSP,123,79,Trasvase de votos,Outlier estadístico
+45872,21F,10,54,Trasvase de votos,Outlier estadístico
+46483,CC,135,68,Trasvase de votos,Outlier estadístico
+46483,PDC,5,72,Trasvase de votos,Outlier estadístico
+46796,21F,83,47,Trasvase de votos,Outlier estadístico
+46796,MTS,1,37,Trasvase de votos,Outlier estadístico
+46803,CC,150,118,Trasvase de votos,Outlier estadístico
+46803,FPV,0,32,Trasvase de votos,Outlier estadístico
+47020,CC,80,48,Trasvase de votos,Outlier estadístico
+47020,MTS,0,32,Trasvase de votos,Outlier estadístico
+47639,CC,159,86,Trasvase de votos,Outlier estadístico
+47639,21F,21,94,Trasvase de votos,Outlier estadístico
+47858,CC,59,43,Trasvase de votos,Outlier estadístico
+47858,21F,26,42,Trasvase de votos,Outlier estadístico
+47873,CC,100,64,Trasvase de votos,Outlier estadístico
+47873,UCS,0,36,Trasvase de votos,Outlier estadístico
+49057,CC,111,75,Trasvase de votos,Outlier estadístico
+49057,MNR,3,39,Trasvase de votos,Outlier estadístico
+50271,CC,92,71,Trasvase de votos,Outlier estadístico
+50271,FPV,0,21,Trasvase de votos,Outlier estadístico
+50821,CC,97,68,Trasvase de votos,Outlier estadístico
+50821,MAS - IPSP,52,81,Trasvase de votos,Outlier estadístico
+50907,MAS - IPSP,89,68,Trasvase de votos,Outlier estadístico
+50907,PAN-BOL,2,23,Trasvase de votos,Outlier estadístico
+51730,21F,79,58,Trasvase de votos,Outlier estadístico
+51730,UCS,6,27,Trasvase de votos,Outlier estadístico
+51845,CC,103,74,Trasvase de votos,Outlier estadístico
+51845,PAN-BOL,2,31,Trasvase de votos,Outlier estadístico
+51893,CC,109,64,Trasvase de votos,Outlier estadístico
+51893,21F,26,71,Trasvase de votos,Outlier estadístico
+52365,CC,86,60,Trasvase de votos,Outlier estadístico
+52365,21F,23,49,Trasvase de votos,Outlier estadístico
+52679,MAS - IPSP,112,59,Trasvase de votos,Outlier estadístico
+52679,UCS,1,54,Trasvase de votos,Outlier estadístico
+53017,CC,96,70,Trasvase de votos,Outlier estadístico
+53017,MTS,0,26,Trasvase de votos,Outlier estadístico
+53229,MAS - IPSP,109,66,Trasvase de votos,Outlier estadístico
+53229,21F,10,53,Trasvase de votos,Outlier estadístico
+53505,CC,31,20,Trasvase de votos,Outlier estadístico
+53505,PDC,8,19,Trasvase de votos,Outlier estadístico
+54154,CC,75,52,Trasvase de votos,Outlier estadístico
+54154,21F,31,54,Trasvase de votos,Outlier estadístico
+54828,CC,65,49,Trasvase de votos,Outlier estadístico
+54828,21F,35,51,Trasvase de votos,Outlier estadístico
+55959,CC,103,59,Trasvase de votos,Outlier estadístico
+55959,21F,14,58,Trasvase de votos,Outlier estadístico
+56287,CC,96,55,Trasvase de votos,Outlier estadístico
+56287,UCS,0,41,Trasvase de votos,Outlier estadístico
+56637,MAS - IPSP,92,57,Trasvase de votos,Outlier estadístico
+56637,21F,25,60,Trasvase de votos,Outlier estadístico
+56660,MAS - IPSP,100,50,Trasvase de votos,Outlier estadístico
+56660,PAN-BOL,0,50,Trasvase de votos,Outlier estadístico
+57047,CC,97,69,Trasvase de votos,Outlier estadístico
+57047,MAS - IPSP,86,114,Trasvase de votos,Outlier estadístico
+57230,21F,61,43,Trasvase de votos,Outlier estadístico
+57230,MNR,0,18,Trasvase de votos,Outlier estadístico
+58294,MAS - IPSP,108,57,Trasvase de votos,Outlier estadístico
+58294,PDC,11,62,Trasvase de votos,Outlier estadístico
+58304,MAS - IPSP,121,93,Trasvase de votos,Outlier estadístico
+58304,UCS,0,28,Trasvase de votos,Outlier estadístico
+60238,21F,76,44,Trasvase de votos,Outlier estadístico
+60238,FPV,0,32,Trasvase de votos,Outlier estadístico
+60645,21F,57,37,Trasvase de votos,Outlier estadístico
+60645,MNR,0,20,Trasvase de votos,Outlier estadístico
+61053,MAS - IPSP,34,26,Trasvase de votos,Outlier estadístico
+61053,FPV,0,8,Trasvase de votos,Outlier estadístico
+61528,MAS - IPSP,100,75,Trasvase de votos,Outlier estadístico
+61528,MTS,0,25,Trasvase de votos,Outlier estadístico
+62687,CC,131,75,Trasvase de votos,Outlier estadístico
+62687,FPV,1,57,Trasvase de votos,Outlier estadístico
+62932,CC,103,67,Trasvase de votos,Outlier estadístico
+62932,PDC,10,46,Trasvase de votos,Outlier estadístico
+63957,MAS - IPSP,143,82,Trasvase de votos,Outlier estadístico
+63957,UCS,0,61,Trasvase de votos,Outlier estadístico
+65815,CC,73,53,Trasvase de votos,Outlier estadístico
+65815,21F,2,22,Trasvase de votos,Outlier estadístico
+66021,MAS - IPSP,113,78,Trasvase de votos,Outlier estadístico
+66021,MTS,1,36,Trasvase de votos,Outlier estadístico
+66339,MAS - IPSP,58,29,Trasvase de votos,Outlier estadístico
+66339,PAN-BOL,0,29,Trasvase de votos,Outlier estadístico
+3051,Votos Válidos,174,0,Cero votos válidos,Cero votos válidos
+4439,Votos Válidos,202,0,Cero votos válidos,Cero votos válidos
+4727,Votos Válidos,197,0,Cero votos válidos,Cero votos válidos
+5263,Votos Válidos,203,0,Cero votos válidos,Cero votos válidos
+5865,Votos Válidos,164,0,Cero votos válidos,Cero votos válidos
+6081,Votos Válidos,173,0,Cero votos válidos,Cero votos válidos
+6270,Votos Válidos,169,0,Cero votos válidos,Cero votos válidos
+6405,Votos Válidos,190,0,Cero votos válidos,Cero votos válidos
+6603,Votos Válidos,196,0,Cero votos válidos,Cero votos válidos
+8556,Votos Válidos,156,0,Cero votos válidos,Cero votos válidos
+8745,Votos Válidos,181,0,Cero votos válidos,Cero votos válidos
+9578,Votos Válidos,166,0,Cero votos válidos,Cero votos válidos
+10501,Votos Válidos,205,0,Cero votos válidos,Cero votos válidos
+10913,Votos Válidos,213,0,Cero votos válidos,Cero votos válidos
+11189,Votos Válidos,207,0,Cero votos válidos,Cero votos válidos
+12471,Votos Válidos,193,0,Cero votos válidos,Cero votos válidos
+12921,Votos Válidos,209,0,Cero votos válidos,Cero votos válidos
+13256,Votos Válidos,172,0,Cero votos válidos,Cero votos válidos
+13689,Votos Válidos,52,0,Cero votos válidos,Cero votos válidos
+15553,Votos Válidos,190,0,Cero votos válidos,Cero votos válidos
+15562,Votos Válidos,155,0,Cero votos válidos,Cero votos válidos
+16410,Votos Válidos,82,0,Cero votos válidos,Cero votos válidos
+18829,Votos Válidos,218,0,Cero votos válidos,Cero votos válidos
+19746,Votos Válidos,181,0,Cero votos válidos,Cero votos válidos
+21395,Votos Válidos,17,0,Cero votos válidos,Cero votos válidos
+22697,Votos Válidos,156,0,Cero votos válidos,Cero votos válidos
+23081,Votos Válidos,173,0,Cero votos válidos,Cero votos válidos
+24713,Votos Válidos,173,0,Cero votos válidos,Cero votos válidos
+25450,Votos Válidos,187,0,Cero votos válidos,Cero votos válidos
+25626,Votos Válidos,195,0,Cero votos válidos,Cero votos válidos
+25941,Votos Válidos,190,0,Cero votos válidos,Cero votos válidos
+25944,Votos Válidos,201,0,Cero votos válidos,Cero votos válidos
+27091,Votos Válidos,179,0,Cero votos válidos,Cero votos válidos
+28091,Votos Válidos,163,0,Cero votos válidos,Cero votos válidos
+28659,Votos Válidos,171,0,Cero votos válidos,Cero votos válidos
+30124,Votos Válidos,210,0,Cero votos válidos,Cero votos válidos
+30307,Votos Válidos,175,0,Cero votos válidos,Cero votos válidos
+30426,Votos Válidos,219,0,Cero votos válidos,Cero votos válidos
+30500,Votos Válidos,205,0,Cero votos válidos,Cero votos válidos
+30798,Votos Válidos,189,0,Cero votos válidos,Cero votos válidos
+30949,Votos Válidos,155,0,Cero votos válidos,Cero votos válidos
+31229,Votos Válidos,175,0,Cero votos válidos,Cero votos válidos
+31240,Votos Válidos,201,0,Cero votos válidos,Cero votos válidos
+32186,Votos Válidos,208,0,Cero votos válidos,Cero votos válidos
+32415,Votos Válidos,152,0,Cero votos válidos,Cero votos válidos
+32615,Votos Válidos,195,0,Cero votos válidos,Cero votos válidos
+33003,Votos Válidos,163,0,Cero votos válidos,Cero votos válidos
+34365,Votos Válidos,154,0,Cero votos válidos,Cero votos válidos
+34510,Votos Válidos,201,0,Cero votos válidos,Cero votos válidos
+35372,Votos Válidos,200,0,Cero votos válidos,Cero votos válidos
+36229,Votos Válidos,117,0,Cero votos válidos,Cero votos válidos
+37469,Votos Válidos,185,0,Cero votos válidos,Cero votos válidos
+37554,Votos Válidos,186,0,Cero votos válidos,Cero votos válidos
+38083,Votos Válidos,168,0,Cero votos válidos,Cero votos válidos
+38805,Votos Válidos,164,0,Cero votos válidos,Cero votos válidos
+43225,Votos Válidos,145,0,Cero votos válidos,Cero votos válidos
+43311,Votos Válidos,122,0,Cero votos válidos,Cero votos válidos
+43698,Votos Válidos,121,0,Cero votos válidos,Cero votos válidos
+44127,Votos Válidos,40,0,Cero votos válidos,Cero votos válidos
+44912,Votos Válidos,181,0,Cero votos válidos,Cero votos válidos
+45908,Votos Válidos,163,0,Cero votos válidos,Cero votos válidos
+46519,Votos Válidos,193,0,Cero votos válidos,Cero votos válidos
+46833,Votos Válidos,176,0,Cero votos válidos,Cero votos válidos
+46840,Votos Válidos,176,0,Cero votos válidos,Cero votos válidos
+47063,Votos Válidos,198,0,Cero votos válidos,Cero votos válidos
+47682,Votos Válidos,168,0,Cero votos válidos,Cero votos válidos
+47903,Votos Válidos,182,0,Cero votos válidos,Cero votos válidos
+47918,Votos Válidos,14,0,Cero votos válidos,Cero votos válidos
+49061,Votos Válidos,197,0,Cero votos válidos,Cero votos válidos
+50281,Votos Válidos,205,0,Cero votos válidos,Cero votos válidos
+50834,Votos Válidos,164,0,Cero votos válidos,Cero votos válidos
+50921,Votos Válidos,189,0,Cero votos válidos,Cero votos válidos
+51750,Votos Válidos,178,0,Cero votos válidos,Cero votos válidos
+51867,Votos Válidos,178,0,Cero votos válidos,Cero votos válidos
+51915,Votos Válidos,194,0,Cero votos válidos,Cero votos válidos
+52391,Votos Válidos,198,0,Cero votos válidos,Cero votos válidos
+52707,Votos Válidos,216,0,Cero votos válidos,Cero votos válidos
+53055,Votos Válidos,199,0,Cero votos válidos,Cero votos válidos
+53262,Votos Válidos,148,0,Cero votos válidos,Cero votos válidos
+53539,Votos Válidos,198,0,Cero votos válidos,Cero votos válidos
+54203,Votos Válidos,194,0,Cero votos válidos,Cero votos válidos
+54870,Votos Válidos,171,0,Cero votos válidos,Cero votos válidos
+56006,Votos Válidos,161,0,Cero votos válidos,Cero votos válidos
+56346,Votos Válidos,180,0,Cero votos válidos,Cero votos válidos
+56691,Votos Válidos,25,0,Cero votos válidos,Cero votos válidos
+56711,Votos Válidos,189,0,Cero votos válidos,Cero votos válidos
+57099,Votos Válidos,222,0,Cero votos válidos,Cero votos válidos
+57291,Votos Válidos,202,0,Cero votos válidos,Cero votos válidos
+58343,Votos Válidos,194,0,Cero votos válidos,Cero votos válidos
+58351,Votos Válidos,194,0,Cero votos válidos,Cero votos válidos
+60296,Votos Válidos,150,0,Cero votos válidos,Cero votos válidos
+60690,Votos Válidos,183,0,Cero votos válidos,Cero votos válidos
+61108,Votos Válidos,184,0,Cero votos válidos,Cero votos válidos
+61570,Votos Válidos,192,0,Cero votos válidos,Cero votos válidos
+62713,Votos Válidos,183,0,Cero votos válidos,Cero votos válidos
+62960,Votos Válidos,183,0,Cero votos válidos,Cero votos válidos
+63971,Votos Válidos,199,0,Cero votos válidos,Cero votos válidos
+65826,Votos Válidos,157,0,Cero votos válidos,Cero votos válidos
+66043,Votos Válidos,75,0,Cero votos válidos,Cero votos válidos
+66351,Votos Válidos,117,0,Cero votos válidos,Cero votos válidos
+3045,MAS - IPSP,143,180,Exceso sobre inscritos,Votos superiores a inscritos
+3045,Votos Válidos,172,209,Exceso sobre inscritos,Votos superiores a inscritos
+4418,MAS - IPSP,58,82,Exceso sobre inscritos,Votos superiores a inscritos
+4418,Votos Válidos,124,148,Exceso sobre inscritos,Votos superiores a inscritos
+4721,CC,144,173,Exceso sobre inscritos,Votos superiores a inscritos
+4721,Votos Válidos,201,230,Exceso sobre inscritos,Votos superiores a inscritos
+5258,CC,83,120,Exceso sobre inscritos,Votos superiores a inscritos
+5258,Votos Válidos,176,213,Exceso sobre inscritos,Votos superiores a inscritos
+5859,MAS - IPSP,145,165,Exceso sobre inscritos,Votos superiores a inscritos
+5859,Votos Válidos,202,222,Exceso sobre inscritos,Votos superiores a inscritos
+6077,CC,21,27,Exceso sobre inscritos,Votos superiores a inscritos
+6077,Votos Válidos,28,34,Exceso sobre inscritos,Votos superiores a inscritos
+6265,CC,72,105,Exceso sobre inscritos,Votos superiores a inscritos
+6265,Votos Válidos,176,209,Exceso sobre inscritos,Votos superiores a inscritos
+6402,CC,87,130,Exceso sobre inscritos,Votos superiores a inscritos
+6402,Votos Válidos,158,201,Exceso sobre inscritos,Votos superiores a inscritos
+6601,CC,143,177,Exceso sobre inscritos,Votos superiores a inscritos
+6601,Votos Válidos,200,234,Exceso sobre inscritos,Votos superiores a inscritos
+8552,MAS - IPSP,98,127,Exceso sobre inscritos,Votos superiores a inscritos
+8552,Votos Válidos,153,182,Exceso sobre inscritos,Votos superiores a inscritos
+8741,MAS - IPSP,124,158,Exceso sobre inscritos,Votos superiores a inscritos
+8741,Votos Válidos,181,215,Exceso sobre inscritos,Votos superiores a inscritos
+9574,CC,118,150,Exceso sobre inscritos,Votos superiores a inscritos
+9574,Votos Válidos,177,209,Exceso sobre inscritos,Votos superiores a inscritos
+10498,MAS - IPSP,96,113,Exceso sobre inscritos,Votos superiores a inscritos
+10498,Votos Válidos,159,176,Exceso sobre inscritos,Votos superiores a inscritos
+10909,MAS - IPSP,130,132,Exceso sobre inscritos,Votos superiores a inscritos
+10909,Votos Válidos,203,205,Exceso sobre inscritos,Votos superiores a inscritos
+11186,MAS - IPSP,111,129,Exceso sobre inscritos,Votos superiores a inscritos
+11186,Votos Válidos,173,191,Exceso sobre inscritos,Votos superiores a inscritos
+12468,CC,70,91,Exceso sobre inscritos,Votos superiores a inscritos
+12468,Votos Válidos,157,178,Exceso sobre inscritos,Votos superiores a inscritos
+12918,MAS - IPSP,88,108,Exceso sobre inscritos,Votos superiores a inscritos
+12918,Votos Válidos,151,171,Exceso sobre inscritos,Votos superiores a inscritos
+13253,MAS - IPSP,121,148,Exceso sobre inscritos,Votos superiores a inscritos
+13253,Votos Válidos,197,224,Exceso sobre inscritos,Votos superiores a inscritos
+13687,CC,127,162,Exceso sobre inscritos,Votos superiores a inscritos
+13687,Votos Válidos,187,222,Exceso sobre inscritos,Votos superiores a inscritos
+15549,MAS - IPSP,132,161,Exceso sobre inscritos,Votos superiores a inscritos
+15549,Votos Válidos,199,228,Exceso sobre inscritos,Votos superiores a inscritos
+15559,MAS - IPSP,98,122,Exceso sobre inscritos,Votos superiores a inscritos
+15559,Votos Válidos,187,211,Exceso sobre inscritos,Votos superiores a inscritos
+16405,MAS - IPSP,127,145,Exceso sobre inscritos,Votos superiores a inscritos
+16405,Votos Válidos,174,192,Exceso sobre inscritos,Votos superiores a inscritos
+18822,MAS - IPSP,82,106,Exceso sobre inscritos,Votos superiores a inscritos
+18822,Votos Válidos,127,151,Exceso sobre inscritos,Votos superiores a inscritos
+19740,MAS - IPSP,165,185,Exceso sobre inscritos,Votos superiores a inscritos
+19740,Votos Válidos,209,229,Exceso sobre inscritos,Votos superiores a inscritos
+21384,MAS - IPSP,139,182,Exceso sobre inscritos,Votos superiores a inscritos
+21384,Votos Válidos,164,207,Exceso sobre inscritos,Votos superiores a inscritos
+22689,MAS - IPSP,95,120,Exceso sobre inscritos,Votos superiores a inscritos
+22689,Votos Válidos,182,207,Exceso sobre inscritos,Votos superiores a inscritos
+23070,CC,132,165,Exceso sobre inscritos,Votos superiores a inscritos
+23070,Votos Válidos,195,228,Exceso sobre inscritos,Votos superiores a inscritos
+24697,CC,107,122,Exceso sobre inscritos,Votos superiores a inscritos
+24697,Votos Válidos,193,208,Exceso sobre inscritos,Votos superiores a inscritos
+25440,MAS - IPSP,92,130,Exceso sobre inscritos,Votos superiores a inscritos
+25440,Votos Válidos,194,232,Exceso sobre inscritos,Votos superiores a inscritos
+25618,CC,123,145,Exceso sobre inscritos,Votos superiores a inscritos
+25618,Votos Válidos,201,223,Exceso sobre inscritos,Votos superiores a inscritos
+25932,MAS - IPSP,89,123,Exceso sobre inscritos,Votos superiores a inscritos
+25932,Votos Válidos,194,228,Exceso sobre inscritos,Votos superiores a inscritos
+25936,CC,101,129,Exceso sobre inscritos,Votos superiores a inscritos
+25936,Votos Válidos,193,221,Exceso sobre inscritos,Votos superiores a inscritos
+27084,MAS - IPSP,129,159,Exceso sobre inscritos,Votos superiores a inscritos
+27084,Votos Válidos,186,216,Exceso sobre inscritos,Votos superiores a inscritos
+28084,CC,116,153,Exceso sobre inscritos,Votos superiores a inscritos
+28084,Votos Válidos,191,228,Exceso sobre inscritos,Votos superiores a inscritos
+28646,CC,123,155,Exceso sobre inscritos,Votos superiores a inscritos
+28646,Votos Válidos,196,228,Exceso sobre inscritos,Votos superiores a inscritos
+30116,MAS - IPSP,127,154,Exceso sobre inscritos,Votos superiores a inscritos
+30116,Votos Válidos,209,236,Exceso sobre inscritos,Votos superiores a inscritos
+30300,CC,98,122,Exceso sobre inscritos,Votos superiores a inscritos
+30300,Votos Válidos,197,221,Exceso sobre inscritos,Votos superiores a inscritos
+30419,CC,101,121,Exceso sobre inscritos,Votos superiores a inscritos
+30419,Votos Válidos,194,214,Exceso sobre inscritos,Votos superiores a inscritos
+30494,CC,129,150,Exceso sobre inscritos,Votos superiores a inscritos
+30494,Votos Válidos,207,228,Exceso sobre inscritos,Votos superiores a inscritos
+30792,CC,131,145,Exceso sobre inscritos,Votos superiores a inscritos
+30792,Votos Válidos,225,239,Exceso sobre inscritos,Votos superiores a inscritos
+30944,MAS - IPSP,162,181,Exceso sobre inscritos,Votos superiores a inscritos
+30944,Votos Válidos,189,208,Exceso sobre inscritos,Votos superiores a inscritos
+31225,MAS - IPSP,111,131,Exceso sobre inscritos,Votos superiores a inscritos
+31225,Votos Válidos,178,198,Exceso sobre inscritos,Votos superiores a inscritos
+31237,MAS - IPSP,75,83,Exceso sobre inscritos,Votos superiores a inscritos
+31237,Votos Válidos,103,111,Exceso sobre inscritos,Votos superiores a inscritos
+32182,MAS - IPSP,194,211,Exceso sobre inscritos,Votos superiores a inscritos
+32182,Votos Válidos,204,221,Exceso sobre inscritos,Votos superiores a inscritos
+32413,MAS - IPSP,131,148,Exceso sobre inscritos,Votos superiores a inscritos
+32413,Votos Válidos,172,189,Exceso sobre inscritos,Votos superiores a inscritos
+32613,CC,82,103,Exceso sobre inscritos,Votos superiores a inscritos
+32613,Votos Válidos,195,216,Exceso sobre inscritos,Votos superiores a inscritos
+33001,MAS - IPSP,84,113,Exceso sobre inscritos,Votos superiores a inscritos
+33001,Votos Válidos,169,198,Exceso sobre inscritos,Votos superiores a inscritos
+34362,MAS - IPSP,80,108,Exceso sobre inscritos,Votos superiores a inscritos
+34362,Votos Válidos,197,225,Exceso sobre inscritos,Votos superiores a inscritos
+34508,CC,104,133,Exceso sobre inscritos,Votos superiores a inscritos
+34508,Votos Válidos,207,236,Exceso sobre inscritos,Votos superiores a inscritos
+35370,MAS - IPSP,114,141,Exceso sobre inscritos,Votos superiores a inscritos
+35370,Votos Válidos,193,220,Exceso sobre inscritos,Votos superiores a inscritos
+36226,MAS - IPSP,150,188,Exceso sobre inscritos,Votos superiores a inscritos
+36226,Votos Válidos,173,211,Exceso sobre inscritos,Votos superiores a inscritos
+37465,CC,80,105,Exceso sobre inscritos,Votos superiores a inscritos
+37465,Votos Válidos,184,209,Exceso sobre inscritos,Votos superiores a inscritos
+37551,CC,77,107,Exceso sobre inscritos,Votos superiores a inscritos
+37551,Votos Válidos,176,206,Exceso sobre inscritos,Votos superiores a inscritos
+38078,CC,152,176,Exceso sobre inscritos,Votos superiores a inscritos
+38078,Votos Válidos,199,223,Exceso sobre inscritos,Votos superiores a inscritos
+38802,MAS - IPSP,193,208,Exceso sobre inscritos,Votos superiores a inscritos
+38802,Votos Válidos,211,226,Exceso sobre inscritos,Votos superiores a inscritos
+43217,CC,75,106,Exceso sobre inscritos,Votos superiores a inscritos
+43217,Votos Válidos,165,196,Exceso sobre inscritos,Votos superiores a inscritos
+43304,MAS - IPSP,99,130,Exceso sobre inscritos,Votos superiores a inscritos
+43304,Votos Válidos,191,222,Exceso sobre inscritos,Votos superiores a inscritos
+43692,MAS - IPSP,91,146,Exceso sobre inscritos,Votos superiores a inscritos
+43692,Votos Válidos,138,193,Exceso sobre inscritos,Votos superiores a inscritos
+44120,MAS - IPSP,100,167,Exceso sobre inscritos,Votos superiores a inscritos
+44120,Votos Válidos,115,182,Exceso sobre inscritos,Votos superiores a inscritos
+44905,MAS - IPSP,94,103,Exceso sobre inscritos,Votos superiores a inscritos
+44905,Votos Válidos,94,103,Exceso sobre inscritos,Votos superiores a inscritos
+45901,MAS - IPSP,60,88,Exceso sobre inscritos,Votos superiores a inscritos
+45901,Votos Válidos,135,163,Exceso sobre inscritos,Votos superiores a inscritos
+46511,CC,123,162,Exceso sobre inscritos,Votos superiores a inscritos
+46511,Votos Válidos,183,222,Exceso sobre inscritos,Votos superiores a inscritos
+46827,CC,136,181,Exceso sobre inscritos,Votos superiores a inscritos
+46827,Votos Válidos,187,232,Exceso sobre inscritos,Votos superiores a inscritos
+46835,CC,129,172,Exceso sobre inscritos,Votos superiores a inscritos
+46835,Votos Válidos,173,216,Exceso sobre inscritos,Votos superiores a inscritos
+47058,21F,107,140,Exceso sobre inscritos,Votos superiores a inscritos
+47058,Votos Válidos,191,224,Exceso sobre inscritos,Votos superiores a inscritos
+47677,CC,84,118,Exceso sobre inscritos,Votos superiores a inscritos
+47677,Votos Válidos,181,215,Exceso sobre inscritos,Votos superiores a inscritos
+47899,MAS - IPSP,86,122,Exceso sobre inscritos,Votos superiores a inscritos
+47899,Votos Válidos,180,216,Exceso sobre inscritos,Votos superiores a inscritos
+47915,MAS - IPSP,11,206,Exceso sobre inscritos,Votos superiores a inscritos
+47915,Votos Válidos,17,212,Exceso sobre inscritos,Votos superiores a inscritos
+49055,CC,121,161,Exceso sobre inscritos,Votos superiores a inscritos
+49055,Votos Válidos,179,219,Exceso sobre inscritos,Votos superiores a inscritos
+50276,CC,81,109,Exceso sobre inscritos,Votos superiores a inscritos
+50276,Votos Válidos,194,222,Exceso sobre inscritos,Votos superiores a inscritos
+50830,CC,66,96,Exceso sobre inscritos,Votos superiores a inscritos
+50830,Votos Válidos,180,210,Exceso sobre inscritos,Votos superiores a inscritos
+50918,MAS - IPSP,63,94,Exceso sobre inscritos,Votos superiores a inscritos
+50918,Votos Válidos,168,199,Exceso sobre inscritos,Votos superiores a inscritos
+51746,21F,81,103,Exceso sobre inscritos,Votos superiores a inscritos
+51746,Votos Válidos,183,205,Exceso sobre inscritos,Votos superiores a inscritos
+51864,CC,68,89,Exceso sobre inscritos,Votos superiores a inscritos
+51864,Votos Válidos,179,200,Exceso sobre inscritos,Votos superiores a inscritos
+51913,CC,101,120,Exceso sobre inscritos,Votos superiores a inscritos
+51913,Votos Válidos,209,228,Exceso sobre inscritos,Votos superiores a inscritos
+52389,CC,83,108,Exceso sobre inscritos,Votos superiores a inscritos
+52389,Votos Válidos,194,219,Exceso sobre inscritos,Votos superiores a inscritos
+52706,MAS - IPSP,98,132,Exceso sobre inscritos,Votos superiores a inscritos
+52706,Votos Válidos,170,204,Exceso sobre inscritos,Votos superiores a inscritos
+53054,CC,79,110,Exceso sobre inscritos,Votos superiores a inscritos
+53054,Votos Válidos,178,209,Exceso sobre inscritos,Votos superiores a inscritos
+53263,CC,110,134,Exceso sobre inscritos,Votos superiores a inscritos
+53263,Votos Válidos,195,219,Exceso sobre inscritos,Votos superiores a inscritos
+53540,MAS - IPSP,76,105,Exceso sobre inscritos,Votos superiores a inscritos
+53540,Votos Válidos,174,203,Exceso sobre inscritos,Votos superiores a inscritos
+54204,CC,61,91,Exceso sobre inscritos,Votos superiores a inscritos
+54204,Votos Válidos,170,200,Exceso sobre inscritos,Votos superiores a inscritos
+54871,CC,104,132,Exceso sobre inscritos,Votos superiores a inscritos
+54871,Votos Válidos,200,228,Exceso sobre inscritos,Votos superiores a inscritos
+56007,CC,76,107,Exceso sobre inscritos,Votos superiores a inscritos
+56007,Votos Válidos,196,227,Exceso sobre inscritos,Votos superiores a inscritos
+56347,MAS - IPSP,86,126,Exceso sobre inscritos,Votos superiores a inscritos
+56347,Votos Válidos,186,226,Exceso sobre inscritos,Votos superiores a inscritos
+56693,CC,82,117,Exceso sobre inscritos,Votos superiores a inscritos
+56693,Votos Válidos,171,206,Exceso sobre inscritos,Votos superiores a inscritos
+56713,CC,104,131,Exceso sobre inscritos,Votos superiores a inscritos
+56713,Votos Válidos,190,217,Exceso sobre inscritos,Votos superiores a inscritos
+57102,MAS - IPSP,87,107,Exceso sobre inscritos,Votos superiores a inscritos
+57102,Votos Válidos,177,197,Exceso sobre inscritos,Votos superiores a inscritos
+57297,MAS - IPSP,86,118,Exceso sobre inscritos,Votos superiores a inscritos
+57297,Votos Válidos,200,232,Exceso sobre inscritos,Votos superiores a inscritos
+58346,MAS - IPSP,102,131,Exceso sobre inscritos,Votos superiores a inscritos
+58346,Votos Válidos,169,198,Exceso sobre inscritos,Votos superiores a inscritos
+58355,MAS - IPSP,115,158,Exceso sobre inscritos,Votos superiores a inscritos
+58355,Votos Válidos,184,227,Exceso sobre inscritos,Votos superiores a inscritos
+60298,MAS - IPSP,58,92,Exceso sobre inscritos,Votos superiores a inscritos
+60298,Votos Válidos,157,191,Exceso sobre inscritos,Votos superiores a inscritos
+60693,21F,51,90,Exceso sobre inscritos,Votos superiores a inscritos
+60693,Votos Válidos,161,200,Exceso sobre inscritos,Votos superiores a inscritos
+61112,CC,36,45,Exceso sobre inscritos,Votos superiores a inscritos
+61112,Votos Válidos,75,84,Exceso sobre inscritos,Votos superiores a inscritos
+61573,MAS - IPSP,51,80,Exceso sobre inscritos,Votos superiores a inscritos
+61573,Votos Válidos,158,187,Exceso sobre inscritos,Votos superiores a inscritos
+62716,CC,62,101,Exceso sobre inscritos,Votos superiores a inscritos
+62716,Votos Válidos,136,175,Exceso sobre inscritos,Votos superiores a inscritos
+62963,MAS - IPSP,16,35,Exceso sobre inscritos,Votos superiores a inscritos
+62963,Votos Válidos,43,62,Exceso sobre inscritos,Votos superiores a inscritos
+63974,MAS - IPSP,48,66,Exceso sobre inscritos,Votos superiores a inscritos
+63974,Votos Válidos,64,82,Exceso sobre inscritos,Votos superiores a inscritos
+65827,CC,89,144,Exceso sobre inscritos,Votos superiores a inscritos
+65827,Votos Válidos,175,230,Exceso sobre inscritos,Votos superiores a inscritos
+66045,CC,48,99,Exceso sobre inscritos,Votos superiores a inscritos
+66045,Votos Válidos,99,150,Exceso sobre inscritos,Votos superiores a inscritos
+66354,MAS - IPSP,62,119,Exceso sobre inscritos,Votos superiores a inscritos
+66354,Votos Válidos,157,214,Exceso sobre inscritos,Votos superiores a inscritos
+3029,Votos Válidos,159,142,Diferencia de suma,Diferencia de suma
+4411,Votos Válidos,186,192,Diferencia de suma,Diferencia de suma
+4716,Votos Válidos,174,164,Diferencia de suma,Diferencia de suma
+5252,Votos Válidos,177,163,Diferencia de suma,Diferencia de suma
+5854,Votos Válidos,160,143,Diferencia de suma,Diferencia de suma
+6073,Votos Válidos,192,179,Diferencia de suma,Diferencia de suma
+6261,Votos Válidos,194,210,Diferencia de suma,Diferencia de suma
+6400,Votos Válidos,167,184,Diferencia de suma,Diferencia de suma
+6600,Votos Válidos,173,163,Diferencia de suma,Diferencia de suma
+8548,Votos Válidos,162,172,Diferencia de suma,Diferencia de suma
+8735,Votos Válidos,188,194,Diferencia de suma,Diferencia de suma
+9571,Votos Válidos,187,199,Diferencia de suma,Diferencia de suma
+10494,Votos Válidos,166,149,Diferencia de suma,Diferencia de suma
+10906,Votos Válidos,158,166,Diferencia de suma,Diferencia de suma
+11184,Votos Válidos,150,155,Diferencia de suma,Diferencia de suma
+12465,Votos Válidos,201,208,Diferencia de suma,Diferencia de suma
+12915,Votos Válidos,201,218,Diferencia de suma,Diferencia de suma
+13250,Votos Válidos,153,149,Diferencia de suma,Diferencia de suma
+13685,Votos Válidos,186,199,Diferencia de suma,Diferencia de suma
+15545,Votos Válidos,207,222,Diferencia de suma,Diferencia de suma
+15556,Votos Válidos,141,153,Diferencia de suma,Diferencia de suma
+16402,Votos Válidos,11,1,Diferencia de suma,Diferencia de suma
+18816,Votos Válidos,132,129,Diferencia de suma,Diferencia de suma
+19734,Votos Válidos,190,196,Diferencia de suma,Diferencia de suma
+21374,Votos Válidos,59,48,Diferencia de suma,Diferencia de suma
+22682,Votos Válidos,207,221,Diferencia de suma,Diferencia de suma
+23061,Votos Válidos,180,167,Diferencia de suma,Diferencia de suma
+24687,Votos Válidos,170,163,Diferencia de suma,Diferencia de suma
+25430,Votos Válidos,190,187,Diferencia de suma,Diferencia de suma
+25609,Votos Válidos,189,173,Diferencia de suma,Diferencia de suma
+25923,Votos Válidos,191,171,Diferencia de suma,Diferencia de suma
+25927,Votos Válidos,165,183,Diferencia de suma,Diferencia de suma
+27077,Votos Válidos,154,142,Diferencia de suma,Diferencia de suma
+28077,Votos Válidos,160,167,Diferencia de suma,Diferencia de suma
+28636,Votos Válidos,201,217,Diferencia de suma,Diferencia de suma
+30108,Votos Válidos,54,35,Diferencia de suma,Diferencia de suma
+30292,Votos Válidos,190,197,Diferencia de suma,Diferencia de suma
+30412,Votos Válidos,207,217,Diferencia de suma,Diferencia de suma
+30484,Votos Válidos,177,195,Diferencia de suma,Diferencia de suma
+30786,Votos Válidos,222,213,Diferencia de suma,Diferencia de suma
+30938,Votos Válidos,197,187,Diferencia de suma,Diferencia de suma
+31221,Votos Válidos,190,177,Diferencia de suma,Diferencia de suma
+31234,Votos Válidos,238,241,Diferencia de suma,Diferencia de suma
+32179,Votos Válidos,176,180,Diferencia de suma,Diferencia de suma
+32409,Votos Válidos,168,160,Diferencia de suma,Diferencia de suma
+32612,Votos Válidos,222,228,Diferencia de suma,Diferencia de suma
+33000,Votos Válidos,203,209,Diferencia de suma,Diferencia de suma
+34359,Votos Válidos,162,165,Diferencia de suma,Diferencia de suma
+34506,Votos Válidos,217,224,Diferencia de suma,Diferencia de suma
+35367,Votos Válidos,157,144,Diferencia de suma,Diferencia de suma
+36224,Votos Válidos,176,189,Diferencia de suma,Diferencia de suma
+37462,Votos Válidos,198,210,Diferencia de suma,Diferencia de suma
+37549,Votos Válidos,147,153,Diferencia de suma,Diferencia de suma
+38076,Votos Válidos,209,193,Diferencia de suma,Diferencia de suma
+38800,Votos Válidos,213,222,Diferencia de suma,Diferencia de suma
+43209,Votos Válidos,142,157,Diferencia de suma,Diferencia de suma
+43297,Votos Válidos,120,117,Diferencia de suma,Diferencia de suma
+43685,Votos Válidos,25,6,Diferencia de suma,Diferencia de suma
+44114,Votos Válidos,92,95,Diferencia de suma,Diferencia de suma
+44893,Votos Válidos,224,215,Diferencia de suma,Diferencia de suma
+45894,Votos Válidos,185,201,Diferencia de suma,Diferencia de suma
+46505,Votos Válidos,194,182,Diferencia de suma,Diferencia de suma
+46821,Votos Válidos,196,176,Diferencia de suma,Diferencia de suma
+46829,Votos Válidos,190,207,Diferencia de suma,Diferencia de suma
+47053,Votos Válidos,188,192,Diferencia de suma,Diferencia de suma
+47673,Votos Válidos,175,189,Diferencia de suma,Diferencia de suma
+47895,Votos Válidos,190,172,Diferencia de suma,Diferencia de suma
+47912,Votos Válidos,4,1,Diferencia de suma,Diferencia de suma
+49052,Votos Válidos,174,182,Diferencia de suma,Diferencia de suma
+50270,Votos Válidos,192,176,Diferencia de suma,Diferencia de suma
+50825,Votos Válidos,197,202,Diferencia de suma,Diferencia de suma
+50915,Votos Válidos,186,196,Diferencia de suma,Diferencia de suma
+51743,Votos Válidos,191,211,Diferencia de suma,Diferencia de suma
+51861,Votos Válidos,194,205,Diferencia de suma,Diferencia de suma
+51911,Votos Válidos,204,223,Diferencia de suma,Diferencia de suma
+52387,Votos Válidos,191,204,Diferencia de suma,Diferencia de suma
+52704,Votos Válidos,181,169,Diferencia de suma,Diferencia de suma
+53057,Votos Válidos,186,197,Diferencia de suma,Diferencia de suma
+53264,Votos Válidos,171,166,Diferencia de suma,Diferencia de suma
+53542,Votos Válidos,182,195,Diferencia de suma,Diferencia de suma
+54206,Votos Válidos,189,174,Diferencia de suma,Diferencia de suma
+54873,Votos Válidos,192,205,Diferencia de suma,Diferencia de suma
+56008,Votos Válidos,171,185,Diferencia de suma,Diferencia de suma
+56349,Votos Válidos,189,202,Diferencia de suma,Diferencia de suma
+56694,Votos Válidos,142,133,Diferencia de suma,Diferencia de suma
+56716,Votos Válidos,147,133,Diferencia de suma,Diferencia de suma
+57106,Votos Válidos,171,151,Diferencia de suma,Diferencia de suma
+57301,Votos Válidos,208,197,Diferencia de suma,Diferencia de suma
+58349,Votos Válidos,192,209,Diferencia de suma,Diferencia de suma
+58359,Votos Válidos,195,211,Diferencia de suma,Diferencia de suma
+60300,Votos Válidos,160,150,Diferencia de suma,Diferencia de suma
+60695,Votos Válidos,159,164,Diferencia de suma,Diferencia de suma
+61115,Votos Válidos,171,155,Diferencia de suma,Diferencia de suma
+61577,Votos Válidos,165,159,Diferencia de suma,Diferencia de suma
+62719,Votos Válidos,183,192,Diferencia de suma,Diferencia de suma
+62966,Votos Válidos,173,176,Diferencia de suma,Diferencia de suma
+63978,Votos Válidos,109,95,Diferencia de suma,Diferencia de suma
+65828,Votos Válidos,155,144,Diferencia de suma,Diferencia de suma
+66048,Votos Válidos,38,24,Diferencia de suma,Diferencia de suma
+66358,Votos Válidos,177,185,Diferencia de suma,Diferencia de suma
