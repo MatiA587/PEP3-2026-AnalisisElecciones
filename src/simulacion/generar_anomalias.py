@@ -466,3 +466,73 @@ def inyectar_exceso_inscritos(df, excesos):
             })
 
     return nuevo, pd.DataFrame(registros, columns=COLUMNAS_REGISTRO)
+
+def construir_dataset_mixto(df, candidatas, cantidad, semilla):
+    """
+    Construye una copia sintética con `cantidad` actas de cada tipo de
+    anomalía: trasvase de votos, cero votos válidos, exceso sobre
+    inscritos y diferencia de suma (3 a 20).
+
+    Orden fijo de asignación (el de la lista anterior): cada tipo usa
+    solo las actas que dejó libres el anterior, así que ninguna acta
+    recibe dos anomalías. Todas salen de `candidatas`.
+
+    El exceso se construye como k = margen + d (d entre 1 y 10), con
+    margen = Inscritos - (Válidos + Blancos + Nulos). Es el caso fácil
+    por construcción; documentarlo como limitación.
+
+    Devuelve (sintetico, registro). El original no se modifica.
+    ValueError si no hay actas suficientes para algún tipo.
+    """
+
+    libres = sorted(candidatas)
+    nuevo = df.copy()
+    registros = []
+
+    def quitar(usadas):
+        usadas = set(usadas)
+        return [f for f in libres if f not in usadas]
+
+    # 1. Trasvases
+    trasvases = generar_trasvases(df, libres, cantidad, 0.2, 0.5, semilla)
+    nuevo, reg = inyectar_trasvases(nuevo, trasvases)
+    registros.append(reg)
+    libres = quitar(trasvases["Fila"])
+
+    # 2. Cero votos válidos
+    datos = df.loc[libres]
+    mascara = (
+        (datos["Votos Válidos"] > 0) & (datos[PARTIDOS].sum(axis=1) > 0)
+    )
+    filas = elegir_filas_aleatorias(datos.index[mascara], cantidad, semilla)
+    nuevo, reg = inyectar_cero_validos(nuevo, filas)
+    registros.append(reg)
+    libres = quitar(filas)
+
+    # 3. Exceso sobre inscritos
+    datos = df.loc[libres]
+    margen = datos["Inscritos"] - (
+        datos["Votos Válidos"] + datos["Blancos"] + datos["Nulos"]
+    )
+    mascara = (margen >= 0) & (datos["Votos Válidos"] > 0)
+    filas = elegir_filas_aleatorias(datos.index[mascara], cantidad, semilla)
+    generador = np.random.default_rng([semilla, 2])
+    excesos = pd.Series(
+        {f: int(margen[f]) + int(generador.integers(1, 11)) for f in filas},
+        dtype="int64"
+    )
+    nuevo, reg = inyectar_exceso_inscritos(nuevo, excesos)
+    registros.append(reg)
+    libres = quitar(filas)
+
+    # 4. Diferencia de suma
+    diferencias = generar_diferencias(df, libres, cantidad, 3, 20, semilla)
+    nuevo, reg = inyectar_diferencias(nuevo, diferencias)
+    registros.append(reg)
+
+    registros = [r for r in registros if not r.empty]
+
+    if not registros:
+        return nuevo, pd.DataFrame(columns=COLUMNAS_REGISTRO)
+
+    return nuevo, pd.concat(registros, ignore_index=True)
