@@ -411,3 +411,58 @@ def inyectar_cero_validos(df, filas):
         })
 
     return nuevo, pd.DataFrame(registros, columns=COLUMNAS_REGISTRO)
+
+def inyectar_exceso_inscritos(df, excesos):
+    """
+    Suma k votos al partido con más votos de cada acta y a Votos
+    Válidos, de modo que la suma de partidos siga cuadrando pero el
+    total supere a los inscritos.
+
+    `excesos` es una serie (índice = fila, valor = k > 0). Devuelve
+    (nuevo, registro) con dos filas de registro por acta (partido y
+    luego Votos Válidos), en el orden de la serie. El original no se
+    modifica.
+
+    Se valida todo antes de modificar. Se rechaza (ValueError): k <= 0,
+    fila inexistente y casos donde el resultado no excedería los
+    inscritos ni contando los blancos aparte.
+    """
+
+    for fila, k in excesos.items():
+        if fila not in df.index:
+            raise ValueError(f"La fila {fila} no existe.")
+        if k <= 0:
+            raise ValueError(f"El exceso de la fila {fila} debe ser > 0.")
+
+        total_con_blancos = (
+            df.at[fila, "Votos Válidos"]
+            + df.at[fila, "Blancos"]
+            + df.at[fila, "Nulos"]
+            + k
+        )
+
+        if total_con_blancos <= df.at[fila, "Inscritos"]:
+            raise ValueError(
+                f"La fila {fila} no excedería los inscritos con k={k}."
+            )
+
+    nuevo = df.copy()
+    registros = []
+
+    for fila, k in excesos.items():
+        k = int(k)
+        partido = nuevo.loc[fila, PARTIDOS].astype(int).idxmax()
+
+        for columna in (partido, "Votos Válidos"):
+            original = int(nuevo.at[fila, columna])
+            nuevo.at[fila, columna] = original + k
+            registros.append({
+                "Fila": fila,
+                "Columna": columna,
+                "Valor original": original,
+                "Valor nuevo": original + k,
+                "Tipo de anomalía": "Exceso sobre inscritos",
+                "Regla esperada": "Votos superiores a inscritos"
+            })
+
+    return nuevo, pd.DataFrame(registros, columns=COLUMNAS_REGISTRO)
