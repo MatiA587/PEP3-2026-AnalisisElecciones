@@ -96,3 +96,10 @@ st.download_button(
     file_name="alertas.csv",
     mime="text/csv",
 )
+
+st.download_button(
+    "Descargar alertas filtradas (CSV para Excel, separador ;)",
+    filtradas.to_csv(index=False, sep=";", encoding="utf-8-sig").encode("utf-8-sig"),
+    file_name="alertas_excel.csv",
+    mime="text/csv",
+)
