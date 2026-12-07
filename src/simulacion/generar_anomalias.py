@@ -304,3 +304,67 @@ def inyectar_trasvases(df, trasvases):
             })
 
     return nuevo, pd.DataFrame(registros, columns=COLUMNAS_REGISTRO)
+
+import math
+
+COLUMNAS_TRASVASE = ["Fila", "Origen", "Destino", "Votos"]
+MINIMO_VALIDOS_TRASVASE = 20
+
+
+def generar_trasvases(df, candidatas, cantidad, fraccion_min,
+                      fraccion_max, semilla):
+    """
+    Genera una tabla de trasvases (Fila, Origen, Destino, Votos) para
+    `cantidad` actas elegidas al azar entre las candidatas.
+
+    Origen: el partido con más votos del acta. Destino: otro partido
+    sorteado. Votos: entre fraccion_min y fraccion_max de los votos del
+    origen, con mínimo 1. Solo son elegibles actas con al menos 20
+    Votos Válidos. Reproducible con la misma semilla; no modifica df.
+    """
+
+    if not (0 < fraccion_min <= fraccion_max <= 1):
+        raise ValueError("Se requiere 0 < fraccion_min <= fraccion_max <= 1.")
+
+    ordenadas = sorted(candidatas)
+    datos = df.loc[ordenadas]
+
+    elegibles = datos.index[
+        datos["Votos Válidos"] >= MINIMO_VALIDOS_TRASVASE
+    ]
+
+    if cantidad > len(elegibles):
+        raise ValueError(
+            f"No se pueden elegir {cantidad} actas: "
+            f"solo {len(elegibles)} admiten un trasvase."
+        )
+
+    if cantidad == 0:
+        return pd.DataFrame(columns=COLUMNAS_TRASVASE)
+
+    filas = elegir_filas_aleatorias(elegibles, cantidad, semilla)
+
+    generador = np.random.default_rng([semilla, 1])
+
+    registros = []
+
+    for fila in filas:
+        votos_partidos = df.loc[fila, PARTIDOS]
+        origen = votos_partidos.idxmax()
+        disponibles = int(votos_partidos[origen])
+
+        otros = [p for p in PARTIDOS if p != origen]
+        destino = otros[int(generador.integers(0, len(otros)))]
+
+        bajo = max(1, math.ceil(disponibles * fraccion_min))
+        alto = max(bajo, math.floor(disponibles * fraccion_max))
+        votos = min(int(generador.integers(bajo, alto + 1)), disponibles)
+
+        registros.append({
+            "Fila": fila,
+            "Origen": origen,
+            "Destino": destino,
+            "Votos": votos,
+        })
+
+    return pd.DataFrame(registros, columns=COLUMNAS_TRASVASE)
