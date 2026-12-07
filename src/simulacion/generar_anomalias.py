@@ -368,3 +368,46 @@ def generar_trasvases(df, candidatas, cantidad, fraccion_min,
         })
 
     return pd.DataFrame(registros, columns=COLUMNAS_TRASVASE)
+
+def inyectar_cero_validos(df, filas):
+    """
+    Pone Votos Válidos en 0 en las actas indicadas, que deben tener
+    votos de partidos (grupo A de la regla "Cero votos válidos").
+    Esto dispara también la regla "Diferencia de suma", y es lo esperado.
+
+    Devuelve (nuevo, registro) con una fila de registro por acta, en el
+    orden recibido. El original no se modifica.
+
+    Se valida todo antes de modificar. Se rechaza (ValueError): fila
+    inexistente, acta con Votos Válidos ya en 0 y acta cuya suma de
+    partidos sea 0.
+    """
+
+    filas = list(filas)
+
+    for fila in filas:
+        if fila not in df.index:
+            raise ValueError(f"La fila {fila} no existe.")
+        if df.at[fila, "Votos Válidos"] == 0:
+            raise ValueError(f"La fila {fila} ya tiene 0 votos válidos.")
+        if df.loc[fila, PARTIDOS].sum() == 0:
+            raise ValueError(
+                f"La fila {fila} no tiene votos de partidos."
+            )
+
+    nuevo = df.copy()
+    registros = []
+
+    for fila in filas:
+        original = int(nuevo.at[fila, "Votos Válidos"])
+        nuevo.at[fila, "Votos Válidos"] = 0
+        registros.append({
+            "Fila": fila,
+            "Columna": "Votos Válidos",
+            "Valor original": original,
+            "Valor nuevo": 0,
+            "Tipo de anomalía": "Cero votos válidos",
+            "Regla esperada": "Cero votos válidos"
+        })
+
+    return nuevo, pd.DataFrame(registros, columns=COLUMNAS_REGISTRO)
