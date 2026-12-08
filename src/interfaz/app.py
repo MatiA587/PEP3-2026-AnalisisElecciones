@@ -6,6 +6,9 @@ import streamlit as st
 
 from src.auditoria.alertas import generar_alertas
 from src.auditoria.outliers import alertas_outliers_partido, UMBRAL_Z
+from src.auditoria.calidad import (
+    alertas_no_numericos, alertas_negativos, alertas_incompletos,
+)
 from src.auditoria.validaciones import detectar_valores_no_numericos
 from src.datos.cargar import leer_actas
 from src.datos.limpiar import limpiar_actas
@@ -30,7 +33,12 @@ def analizar(contenido, nombre, umbral):
     df = limpiar_actas(crudo)
     arit = generar_alertas(df)
     out = alertas_outliers_partido(df, umbral=umbral)
-    return len(df), arit, out, no_numericos
+    calidad = unir_alertas(
+        alertas_no_numericos(crudo),
+        alertas_negativos(df),
+        alertas_incompletos(df),
+    )
+    return len(df), arit, out, no_numericos, calidad
 
 with st.sidebar:
     archivo = st.file_uploader("Archivo de actas", type=["xlsx", "csv"])
@@ -42,7 +50,7 @@ if archivo is None:
     st.stop()
 
 try:
-        total, arit, out, no_numericos = analizar(
+    total, arit, out, no_numericos, calidad = analizar(
         archivo.getvalue(), archivo.name, umbral
     )
 except ValueError as error:
@@ -57,14 +65,15 @@ if not no_numericos.empty:
     )
     st.dataframe(no_numericos, use_container_width=True, hide_index=True)
 
-alertas = unir_alertas(arit, out)
+alertas = unir_alertas(arit, out, calidad)
 con_alerta = alertas["Fila"].nunique()
 
-c1, c2, c3, c4 = st.columns(4)
+c1, c2, c3, c4, c5 = st.columns(5)
 c1.metric("Actas cargadas", f"{total:,}")
 c2.metric("Alertas aritméticas", f"{len(arit):,}")
 c3.metric("Alertas de outliers", f"{len(out):,}")
-c4.metric("Actas con alguna alerta", f"{con_alerta:,}")
+c4.metric("Alertas de calidad", f"{len(calidad):,}")
+c5.metric("Actas con alguna alerta", f"{con_alerta:,}")
 
 if alertas.empty:
     st.success("No se generaron alertas.")
