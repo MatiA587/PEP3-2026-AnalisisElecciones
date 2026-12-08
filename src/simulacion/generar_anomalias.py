@@ -1,7 +1,10 @@
+import math
+
 import pandas as pd
 import numpy as np
 
 from src.auditoria.alertas import generar_alertas
+from src.auditoria.outliers import PARTIDOS
 
 COLUMNAS_REGISTRO = [
     "Fila",
@@ -245,11 +248,6 @@ def generar_diferencias(df, candidatas, cantidad, minimo, maximo, semilla):
 
     return pd.Series(diferencias, dtype="int64")
 
-PARTIDOS = [
-    "CC", "FPV", "MTS", "UCS", "MAS - IPSP",
-    "21F", "PDC", "MNR", "PAN-BOL"
-]
-
 
 def inyectar_trasvases(df, trasvases):
     """
@@ -305,7 +303,6 @@ def inyectar_trasvases(df, trasvases):
 
     return nuevo, pd.DataFrame(registros, columns=COLUMNAS_REGISTRO)
 
-import math
 
 COLUMNAS_TRASVASE = ["Fila", "Origen", "Destino", "Votos"]
 MINIMO_VALIDOS_TRASVASE = 20
