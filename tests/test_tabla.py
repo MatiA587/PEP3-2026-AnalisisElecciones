@@ -72,6 +72,34 @@ class TestUnirAlertas(unittest.TestCase):
         pd.testing.assert_frame_equal(a, ca)
         pd.testing.assert_frame_equal(o, co)
 
+    def test_une_tres_tablas(self):
+        a = crear_alertas([(1, "Diferencia de suma", "Alto")])
+        o = crear_alertas([(2, "Outlier estadístico", "Informativo")])
+        c = crear_alertas([(3, "Valor negativo", "Alto")])
+        r = unir_alertas(a, o, c)
+        self.assertEqual(list(r["Fila"]), [1, 3, 2])
+        self.assertEqual(list(r.columns), COLUMNAS_ALERTA)
+
+    def test_una_sola_tabla(self):
+        a = crear_alertas([
+            (5, "Diferencia de suma", "Moderado"),
+            (1, "Diferencia de suma", "Alto"),
+        ])
+        r = unir_alertas(a)
+        self.assertEqual(list(r["Fila"]), [1, 5])
+
+    def test_sin_tablas(self):
+        r = unir_alertas()
+        self.assertTrue(r.empty)
+        self.assertEqual(list(r.columns), COLUMNAS_ALERTA)
+
+    def test_tres_tablas_con_una_vacia(self):
+        a = crear_alertas([(1, "Diferencia de suma", "Alto")])
+        v = crear_alertas([])
+        c = crear_alertas([(3, "Valor negativo", "Alto")])
+        r = unir_alertas(a, v, c)
+        self.assertEqual(list(r["Fila"]), [1, 3])
+
 
 if __name__ == "__main__":
     unittest.main()

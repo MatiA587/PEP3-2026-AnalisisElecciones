@@ -3,18 +3,18 @@ import pandas as pd
 from src.auditoria.alertas import COLUMNAS_ALERTA, ORDEN_NIVELES
 
 
-def unir_alertas(aritmeticas, outliers):
+def unir_alertas(*tablas):
     """
-    Une las alertas aritméticas y las de outliers en una sola tabla,
+    Une cualquier número de tablas de alertas en una sola tabla,
     ordenada de más grave a menos grave y, dentro de cada nivel, por
     número de fila. Reinicia el índice.
 
     Una misma acta puede aparecer varias veces si tiene alertas de
-    ambas reglas. No modifica las entradas. Una alerta señala algo
+    varias reglas. No modifica las entradas. Una alerta señala algo
     que debe revisarse; no demuestra irregularidades.
     """
 
-    partes = [p for p in (aritmeticas, outliers) if not p.empty]
+    partes = [p for p in tablas if not p.empty]
 
     if not partes:
         return pd.DataFrame(columns=COLUMNAS_ALERTA)
