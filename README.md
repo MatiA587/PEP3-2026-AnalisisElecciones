@@ -4,7 +4,7 @@ Proyecto de **Probabilidad y Estadística**, Ingeniería de Sistemas, Universida
 
 Sistema en Python que importa actas electorales (Excel o CSV), las valida, detecta inconsistencias aritméticas y valores atípicos, comprueba la calidad del archivo, compara conjuntos de datos, genera alertas, permite visualizarlas y mide qué tan bien detecta anomalías **plantadas de forma controlada**.
 
-## Advertencias de honestidad
+## Puntos a tomar en cuenta 
 
 - **Una alerta no demuestra fraude.** Solo señala algo que requiere revisión con contexto.
 - Los datos analizados son las actas oficiales (OEP, elecciones generales 2019). No se obtuvieron los datos preliminares (TREP) para compararlos. Con autorización del docente, la validación se hace con **una copia sintética del dato oficial, alterada a propósito**.
